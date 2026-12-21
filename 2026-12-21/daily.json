@@ -1,0 +1,1530 @@
+{
+  "date": "2026-12-21",
+  "board": "GitHub 每日趋势 14 + 每周趋势 10 + 7天新星 6",
+  "count": 30,
+  "repositories": [
+    {
+      "rank": 1,
+      "owner": "google",
+      "name": "GNM",
+      "url": "https://github.com/google/GNM",
+      "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
+      "language": "Python",
+      "stars": 4218,
+      "forks": 388,
+      "stars_today": 1240,
+      "topics": [
+        "3dmm",
+        "digital-human",
+        "gnm",
+        "parametric-model"
+      ],
+      "license_name": "Apache-2.0",
+      "homepage": "https://google.github.io/GNM/",
+      "readme_excerpt": "GNM: Generative aNthropometric Model and Ecosystem\n\n  [  🌐 Project Webpage  ]\n\nWelcome to the **GNM Ecosystem** repository. GNM - pronounced as genome\n(/ˈdʒiː.noʊm/) in reference to the human genome - strives to be the most\naccurate and complete 3D parametric human model.\n\n3D Morphable Models (3DMMs) are widely used across computer vision, computer\ngraphics, and generative AI for representing human geometry and appearance. GNM\nintroduces a state-of-the-art family of parametric statistical human models and\nits associated perception stack.\n\nOur roadmap includes releasing a comprehensive suite of statistical models\ncomplemented by perception and analysis technology. Our open-source release\ncurrently includes **GNM Head**, our high-fidelity statistical 3D model of the\nhuman head, and **GNM Prediction**, our monocular inference and fitting suite.\n\nThe ecosystem is released under the Apache 2.0 permissive license suitable for\nboth non-commercial and commercial applications.\n\n## News\n\n  - [2026-12-17]: ❄️🎄 The GNM Ecosystem keeps growing just in time for the holidays! Say hello to [GNM Prediction](gnm/prediction/README.md), the very first release in our perception stack — explore it and more on our [webpage](https://google.github.io/GNM/)!\n  - [2026-07-28]: Official [technical report](https://arxiv.org/abs/2607.23687) for the GNM Head released! 🚀🚀🚀\n\n## GNM Ecosystem Packages\n\nHere we list all the available GNM packages:\n\n| Package | Description | Status | Teaser |\n| :---: | :--- | :---: | :---: |\n| **[GNM Head](gnm/shape/README.md)**  | Parametric 3D statistical human head and face geometry model providing fine-grained, disentangled control over identity, expressions, and head pose. The model contains controllable internal anatomy including eyeballs, teeth and tongue. Includes multi-framework backend support for **NumPy**, **JAX**, **PyTorch**, and **TensorFlow**, along with semantic parameter sampling.   *Technical report*: [GNM Head: A Generative aNthropometric Model of the human head](https://arxiv.org/abs/2607.23687) |     |   |\n| **[GNM Prediction](gnm/prediction/README.md)** | Inference and optimization suite for the GNM Ecosystem, which converts unconstrained RGB images and monocular video into expressive 3D GNM Head meshes. |     |  |\n\n## Repository Structure\n\n```text\ngnm/\n├── gnm/\n│   ├── prediction/         # GNM Prediction inference and optimization suite\n│   └── shape/              # GNM Shape parametric 3D human model library\n├── assets/readme/          # Ecosystem documentation assets\n├── docs/                   # Project website (GitHub Pages)\n├── conftest.py             # Pytest configuration for parsing absl flags\n├── CONTRIBUTING.md         # Contribution guidelines\n├── LICENSE                 # Apache 2.0 license\n├── pyproject.toml          # Root package build & optional dependency configuration\n└── README.md               # Ecosystem overview & installation guide\n```\n\n## Installation\n\n### 1. Environment\n\nGNM requires **Python 3.12+** (tested with Python 3.12 and 3.13). Before\ninstalling, create and activate a clean virtual environment using your preferred\ntool (e.g. mamba/conda, venv, uv, etc.):\n\n```bash\nmamba create -n gnm python=3.12\nmamba activate gnm\n```\n\n### 2. Runtime Prerequisites (LLVM and `ffmpeg`)\n\nGNM Prediction uses Mitsuba for 3D mesh and avatar rendering\n(`GNMMeshVisualizer`, `GNMStudioVisualizer`, `OpenXRAvatarVisualizer`, and the\nGMR and Fitter examples). By default, Mitsuba runs on Dr.Jit's `llvm_ad_rgb` CPU\nbackend, which requires LLVM (unless you pass `device=RenderDevice.GPU` on an\nNVIDIA CUDA GPU):\n\n*   **Linux:** Nothing special is usually needed; system LLVM (e.g., from\n    graphics/Mesa packages) is typically picked up automatically. On minimal or\n    headless containers without LLVM, install a packaged LLVM >= 15 (such as\n    `sudo apt-get install libllvm18`).\n*   **macOS:** Install Homebrew LLVM and point `DRJIT_LIBLLVM_PATH` to\n    `libLLVM.dylib`:\n\n    ```bash\n    brew install llvm\n    export DRJIT_LIBLLVM_PATH=\"$(brew --prefix llvm)/lib/libLLVM.dylib\"\n    ```\n\n*   **Windows:** The PyPI `drjit`/`mitsuba` wheels do not bundle `LLVM-C.dll`.\n    Install `libllvm-c19` via `mamba`/`conda` (`conda-forge` packages\n    `LLVM-C.dll` in `libllvm-c19`, not `libllvm19`, and places it on `PATH` by\n    default):\n\n    ```powershell\n    mamba install -n gnm -c conda-forge libllvm-c19\n    ```\n\n    If needed, set\n    `$env:DRJIT_LIBLLVM_PATH = \" \\Library\\bin\\LLVM-C.dll\"`.\n    Alternatively, us\n...(README truncated)",
+      "is_new": false,
+      "interest_hits": [
+        "python"
+      ],
+      "score": 33.96,
+      "summary": {
+        "one_liner": "Google 开源的 3D 人体参数化模型生态，首发 GNM Head 头部/面部几何模型与 GNM Prediction 单目图像/视频拟合推理，面向计算机视觉与图形开发者。",
+        "highlights": [
+          "GNM Head 提供身份、表情、头姿态的解耦可控参数，并含眼球、牙齿、舌头等内部解剖控制。",
+          "GNM Prediction 可将无约束 RGB 图像和单目视频拟合/推理为表达性 3D GNM Head 网格。",
+          "GNM Head 支持 NumPy、JAX、PyTorch、TensorFlow 多框架后端，并提供语义参数采样。",
+          "生态采用 Apache 2.0 许可，适用于非商业与商业应用。"
+        ],
+        "why_watch": "适合做 3D 人体/头部建模、单目拟合、数字人与生成式视觉的开发者。建议重点看 GNM Head 模型参数与解耦控制、GNM Prediction 的拟合流程与示例，以及多框架后端和渲染依赖的兼容性。",
+        "category": "3D 数字人",
+        "risk_note": "使用 Mitsuba 渲染需配置 LLVM，平台与容器适配较繁琐；推理依赖单目输入，精度与计算成本可能受影响；README 信息有限，具体性能与许可条款需以仓库文档为准。",
+        "source": "llm",
+        "detailed_intro": "GNM 借“人类基因组”之名，目标是构建最精确、最完整的 3D 参数化人体模型。当前开放部分含 GNM Head：可细粒度、解耦控制身份、表情与头姿态的高保真统计 3D 模型，内部含眼球、牙齿、舌头等可控解剖结构；GNM Prediction 则把无约束 RGB 图像与单目视频转换为表达性 3D 头部网格。生态以 Apache 2.0 许可开放，模型库与推理拟合套件分包提供，便于按需集成。",
+        "tech_stack": [
+          "Python 3.12+",
+          "NumPy",
+          "JAX",
+          "PyTorch",
+          "TensorFlow",
+          "Mitsuba"
+        ],
+        "quick_start": "README 要求 Python 3.12+ 并建议先用 mamba/conda/venv/uv 创建干净虚拟环境；GNM Prediction 渲染依赖 Mitsuba，默认 CPU 后端需 LLVM（Linux 通常自动，macOS 装 Homebrew LLVM 并设 DRJIT_LIBLLVM_PATH，Windows 装 libllvm-c19），并提及 ffmpeg 等运行前提；具体安装命令在 README 安装节。"
+      },
+      "board_source": "每日趋势",
+      "full_name": "google/GNM"
+    },
+    {
+      "rank": 2,
+      "owner": "HiveForensics-AI",
+      "name": "knolo-core",
+      "url": "https://github.com/HiveForensics-AI/knolo-core",
+      "description": "The open framework AI agents use to share knowledge with one another. Pack knowledge into a portable, verifiable Knowledge Image, pin it by digest, mount it locally over MCP, and prove what was used. Local-first, deterministic, no vector DB required.",
+      "language": "JavaScript",
+      "stars": 807,
+      "forks": 316,
+      "stars_today": 327,
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "deterministic-search",
+        "gemini-cli-extension",
+        "knolo",
+        "knowledge-bases",
+        "knowledge-sharing",
+        "llm"
+      ],
+      "license_name": "Apache-2.0",
+      "homepage": "https://knolo.org",
+      "readme_excerpt": "# Knolo\n\nKnolo is the open framework AI agents use to share knowledge with one\nanother: pack it into a portable Knowledge Image, pin it by digest, mount\nit locally, and prove what was used.\n\nOne agent packs knowledge into a file. Another agent mounts that file on\nits own machine. The pin is the digest. A query returns a receipt id and\nthe state root. The receipt file stays on the machine that ran the query.\nIt is an integrity check. It does not mean a claim is proven. The next\nagent checks the mounted image against its pin. Knolo does not call a\nmodel, and it does not run the agent. The short guide is\n[two agents sharing knowledge](docs/guides/agents-sharing-knowledge.md).\n\n> **Knowledge should be an asset you can inspect, verify, migrate, and run—not opaque context trapped inside an application.**\n\n**V6 · KAR · V5 Knowledge Images · V4 compatible · Local-first · Deterministic · Verifiable**\n\n## Current release\n\nThis tree is Knolo 6.2.0. V6 adds [KAR](docs/kar/README.md): deterministic retrieval of a minimum evidence set from a V5 Knowledge Image and a Committed Evidence Graph. 6.1.0 adds [verifiable composition](docs/composition/README.md). 6.2.0 adds [Knolo Cortex](docs/cortex/README.md): bounded evidence retrieval with a verifiable trace. The host owns any model. Verification does not mean an answer is true. Lexical retrieval, V5 images, and V4 packs stay in place.\n\n```ts\nimport {\n  createKarSession,\n  evaluateKar,\n  verifyKar,\n  explainKarResult,\n  createKarDossier,\n  createKarCoverage,\n} from '@knolo/core/kar';\n```\n\nThe root `@knolo/core` entry does not load KAR. `@knolo/core/experimental/kar` remains a compatibility entry for this cycle. `SATISFIED` means the declared evidence requirements were met. It does not mean a claim is proven. `UNSATISFIED_EVIDENCE_REQUIREMENTS` means those requirements were not met. It does not mean the claim is false.\n\nPublished `@knolo/core` is `6.2.6`. This tree's core package file is `6.2.6`. `6.2.1` adds optional `textQuery` plans: a kept term matches as a whole word. An EQL `SEARCH` plan without `textQuery` still requires every term as a substring, in object id order. `@knolo/langchain`, `@knolo/llamaindex`, `@knolo/semantic-ollama`, and `create-knolo-app` stay `6.2.1` and depend on `@knolo/core` `^6.0.0`. This tree's `@knolo/cli` package file is `6.2.12` and depends on `@knolo/core` `^6.2.3` and `@knolo/exchange` `^0.1.1`. npm `latest` for the CLI is `6.2.12`. `6.2.10` includes `knolo persona`, `knolo ask`, and `knolo compose`. `6.2.11` adds `knolo receipt export`, `knolo receipt verify`, `knolo receipt cite`, and `knolo outdated`. `@knolo/cli@6.2.8` has no `ask.mjs` and no `--category`. It includes `knolo kite`, `knolo research verify`, and `knolo exchange relay`. `@knolo/cli@6.2.7` includes `knolo kite` and does not include research verify or the relay. `@knolo/cli@6.2.5` does not include `knolo kite`. npm `latest` for `@knolo/exchange` is `0.1.2`. `@knolo/exchange@0.1.0` has no relay. `@knolo/tools` is `0.2.4` and depends on `@knolo/core` `^6.2.3`. `@knolo/tools@0.2.1` has no KITE evaluate or verify tools. This tree's `@knolo/mcp` is `0.2.5` and depends on `@knolo/core` `^6.2.1` and `@knolo/tools` `^0.2.2`. npm `latest` for MCP is `0.2.5`. `@knolo/mcp@0.2.3` has no KITE tools. `@knolo/ai-sdk` is `0.1.2` and depends on `@knolo/core` `^6.2.3` and `@knolo/tools` `^0.2.2`. `@knolo/ai-sdk@0.1.0` does not include the KITE host tools. npm `latest` for `@knolo/box` is `0.1.3` and includes `export`. `@knolo/box@0.1.1` includes `ensure-fresh` and has no `export` command. `@knolo/code` is `0.1.2`. `@knolo/reflex` stays `0.2.1`. `@knolo/evidence-gate` stays `0.1.1`. Rust and the ICP canister stay `5.5.1`. Rust evaluates public KAR V5 and replays a KITE certificate. It does not implement Cortex or composition. This tree's Python package is `5.6.0`. It evaluates and verifies public KAR V5 and replays a KITE certificate. It does not implement a pack builder, Cortex, or composition. The ICP canister does not implement KAR, Cortex, or composition. The bundled contracts, policy, and operations Domain Packs are `review-required`. The local tag `v6.0.0` stays on the 6.0.0 commit. The local tag `v6.1.0` stays on the 6.1.0 commit. Do not republish these versions.\n\nThe `description` fields in this tree name the sharing job above. npm still shows the previous descriptions until a later publish.\n\nStart with the [KAR guide](docs/kar/README.md), the [composition guide](docs/composition/README.md), the\n...(README truncated)",
+      "is_new": false,
+      "interest_hits": [
+        "ai",
+        "agent",
+        "llm",
+        "mcp",
+        "cli"
+      ],
+      "score": 39.31,
+      "summary": {
+        "one_liner": "面向 AI Agent 的知识共享框架：把知识打包成可校验的 Knowledge Image，按摘要固定并通过 MCP 挂载，记录查询凭证。",
+        "highlights": [
+          "知识被打包为可移植的 Knowledge Image，通过摘要（digest）固定版本，挂载后可与本地副本比对，便于迁移与检查。",
+          "查询返回 receipt id 与 state root，receipt 留在查询机器上，用于完整性校验；README 强调这不等于证明某个主张为真。",
+          "V6 的 KAR 能从 V5 Knowledge Image 与 Committed Evidence Graph 确定性检索最小证据集；SATISFIED 仅表示声明的证据要求满足。",
+          "6.2.0 加入 Knolo Cortex，提供有界证据检索与可验证追踪；词法检索、V5 镜像与 V4 包仍保留。"
+        ],
+        "why_watch": "适合需要让多个 AI Agent 共享可检查、可迁移知识的开发者与团队；建议重点看 KAR、Cortex 与 composition 文档，以及 receipt/verify 相关示例，理解确定性检索与证据追踪的边界。",
+        "category": "AI Agent",
+        "risk_note": "依赖宿主模型与 MCP 等生态，验证仅证明完整性而非答案真实性；部分组件、策略与运维 Domain Packs 标注 review-required，且不同语言/运行时支持范围不一致。",
+        "source": "llm",
+        "detailed_intro": "Knolo 让一个 Agent 把知识打包成可移植的 Knowledge Image 文件，另一个 Agent 按摘要（digest）固定并在本地挂载，查询时返回 receipt id 与 state root，凭证文件留在执行查询的机器上，用于完整性校验。它不调用模型、不运行 Agent，宿主自行负责模型；V6 提供 KAR 确定性检索最小证据集与 Committed Evidence Graph，6.2.0 又加 Knolo Cortex 做有界证据检索与可验证追踪。定位是本地优先、确定性、无需向量数据库的知识资产管理。",
+        "tech_stack": [
+          "JavaScript/TypeScript",
+          "MCP",
+          "Knowledge Image",
+          "KAR",
+          "Knolo Cortex",
+          "Apache-2.0"
+        ],
+        "quick_start": "README 节选未给出完整安装命令；可参考其 npm 包与 CLI 入口（如 @knolo/core、@knolo/cli、@knolo/mcp）及 KAR 指南开始，但具体命令需以仓库文档为准。"
+      },
+      "board_source": "每日趋势",
+      "full_name": "HiveForensics-AI/knolo-core"
+    },
+    {
+      "rank": 3,
+      "owner": "Leonxlnx",
+      "name": "cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
+      "language": "TypeScript",
+      "stars": 6868,
+      "forks": 451,
+      "stars_today": 1369,
+      "topics": [
+        "agent-skills",
+        "claude-code",
+        "claude-skills",
+        "launch-video",
+        "motion-design",
+        "remotion"
+      ],
+      "license_name": "MIT",
+      "homepage": "",
+      "readme_excerpt": "Watch with sound   · 60 seconds · 1080p60 ·\n   Captions  ·\n   Credits\n\n**Cinetic v3** is a motion design skill for coding agents. Give your agent a brief for a launch, a feature demo, a product update or an explainer. Cinetic Studio helps it write the script, animate the artwork, cut to music and check the export. You get the film **and the code to change it**.\n\nThis one-minute showcase was made with Studio. The clips are examples of films you can make.\n\n   Install Studio  ·\n   Try the edit  ·\n   Study the cut  ·\n   Field guide\n\n## Install Studio\n\nChoose one installation method. For the standalone skill, run this in your terminal.\n\n```sh\nnpx skills add Leonxlnx/cinetic --skill cinetic-studio\n```\n\nOr copy [`skills/cinetic-studio`](skills/cinetic-studio) into your agent’s skills directory. The [v3 download](https://github.com/Leonxlnx/cinetic/releases/tag/v3.0.0) contains the same folder as a ZIP and a `.skill` file. Pick one. Keep the folder name and contents intact.\n\n### Codex and Claude Code plugins\n\nBoth plugins include Studio and the [Cinetic 2 Remotion kit](docs/setup.md). For new films, ask your agent to use Cinetic Studio. Existing projects can continue using `cinetic`.\n\n**Codex CLI** · Run these commands in your terminal.\n\n```sh\ncodex plugin marketplace add Leonxlnx/cinetic\ncodex plugin add cinetic@cinetic\n```\n\n**Claude Code** · Run these commands one at a time inside Claude Code.\n\n```text\n/plugin marketplace add Leonxlnx/cinetic\n/plugin install cinetic@cinetic\n```\n\n### Rendering locally\n\n**Tools** · The direction guides work with your renderer. The bundled local tools use Python 3.10+ and FFmpeg with libx264 and ffprobe. For the full set, run this in the film project’s Python environment.\n\n```sh\npython -m pip install numpy scipy skia-python uharfbuzz opencv-python-headless\n```\n\n[Setup details and first commands](docs/studio.md#start-small) · [Read the skill](skills/cinetic-studio/SKILL.md) · [Using your own renderer](skills/cinetic-studio/references/tools.md) · [What’s new](CHANGELOG.md)\n\n## Inside the launch film\n\n**Change one word at 00:46.** In [the Jump example](examples/jump), change `ink = \"Cobalt\"` to `ink = \"Coral\"`. Render a single frame to check the palette, then watch the word jump and scatter ink across the page.\n\n**See how the cut works.** [Follow the edit map](examples/launch) to rehearse the copy, inspect a handoff frame by frame or listen for the moment the drawing hits the paper. For a seamless animation, try [the four-second loop](examples/loop).\n\n## Try a brief\n\n> Use $cinetic-studio to make a 20-second feature film for our translator. Show how the same invitation changes when you write to a friend instead of a new client. Deliver the movie with music, sound effects, credits and editable source.\n\nA good cut can leave “Zeit?” still while “Haben Sie” becomes “Hast du”. The viewer sees formal German become familiar in one glance. The product only needs to open long enough to show how to change the tone.\n\n> Use $cinetic-studio to explain why we don’t see a solar eclipse every month. Show me what the Moon’s shadow does. Make the answer clear without sound.\n\n> Use $cinetic-studio to make a launch film for our page editor. Use the river in our brochure to show how the new text wrap works.\n\nStudio can start without a reference. If you have one, tell the agent which moment to study. It can compare the timing and movement in local files while building original artwork. The default landscape format is 1920 × 1080 at 60 fps. Specify another size or running time in the brief.\n\n## Inside v3\n\n| Creative decision | What Studio gives the agent |\n| --- | --- |\n| What should move first? | [Launch direction](skills/cinetic-studio/references/launch.md) and a [timed script rehearsal](skills/cinetic-studio/references/tools.md#play-the-words-before-there-is-a-movie) |\n| What stays in place through a cut? | [Lettering and motion](skills/cinetic-studio/references/type-and-vfx.md) with measured baselines, outlines and spacing |\n| How can one shot become another? | [Eight compositing effects](skills/cinetic-studio/references/effects.md) with runnable examples, masks and timing |\n| Which score works with the picture? | [A local listening room](skills/cinetic-studio/references/tools.md#listen-against-one-picture) for matching levels, switching tracks and checking effects alone |\n| Where does the edit slow down? | [Pace review](skills/cinetic-studio/references/effects.md#review-the-weak-seconds), [side-by-side playback](\n...(README truncated)",
+      "is_new": false,
+      "interest_hits": [
+        "agent"
+      ],
+      "score": 32.48,
+      "summary": {
+        "one_liner": "面向编码代理的电影级开场片与动画设计技能：用自然语言创作 brief，生成可编辑的 Remotion 视频源码与成片。",
+        "highlights": [
+          "代理可按 brief 撰写脚本、设计动画、配乐剪辑并检查导出，输出可编辑源码而非仅成片。",
+          "默认 1920×1080 60fps 横屏，可在 brief 中指定其他尺寸或时长。",
+          "提供跳跃、发布片、四秒循环等示例，支持改颜色、逐帧检查剪辑节奏并复现动画。",
+          "含八种可运行的合成特效、字体与运动参考，以及本地听力室用于匹配音量、切换轨道和单独检查效果。"
+        ],
+        "why_watch": "适合想用代码制作产品发布片、功能演示或说明片的开发者与设计者。进仓库可重点看 skills/cinetic-studio/SKILL.md、docs/studio.md、effects 与 type-and-vfx 参考，以及 examples 中的跳跃与发布片案例。",
+        "category": "AI 动画",
+        "risk_note": "依赖编码代理与渲染环境，可能涉及音乐/音频素材与本地处理成本；README 未说明商业授权与平台完整适配细节，使用前需自行确认。",
+        "source": "llm",
+        "detailed_intro": "Cinetic v3 是一个给编码代理用的 motion design 技能：你提供开场片、功能演示或产品更新的 brief，代理会写脚本、设计动画、配乐剪辑并检查导出，最终交付成片和可修改的源码。它基于 Remotion 工作流，默认 1920×1080、60fps，可指定其他尺寸或时长；也提供 Codex/Claude Code 插件或通过 npx skills 安装的独立技能。README 强调可改一个颜色词就看到文字跳跃和墨水扩散等效果，并提供示例片段与编辑地图供学习。",
+        "tech_stack": [
+          "TypeScript",
+          "Remotion",
+          "Claude Code",
+          "Codex",
+          "FFmpeg",
+          "Python"
+        ],
+        "quick_start": "可运行 npx skills add Leonxlnx/cinetic --skill cinetic-studio 安装独立技能；或按 README 用 Codex CLI / Claude Code 插件命令安装，并准备 Python 3.10+、FFmpeg（含 libx264 与 ffprobe）及所需 Python 依赖。"
+      },
+      "board_source": "每日趋势",
+      "full_name": "Leonxlnx/cinetic"
+    },
+    {
+      "rank": 4,
+      "owner": "ag-ui-protocol",
+      "name": "ag-ui",
+      "url": "https://github.com/ag-ui-protocol/ag-ui",
+      "description": "AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.",
+      "language": "TypeScript",
+      "stars": 23342,
+      "forks": 2064,
+      "stars_today": 57,
+      "topics": [
+        "ag-ui-protocol",
+        "agent-frontend",
+        "agent-ui",
+        "agentic-workflow",
+        "ai-agents"
+      ],
+      "license_name": "MIT",
+      "homepage": "https://ag-ui.com",
+      "readme_excerpt": "### The open protocol that connects any agent to any app.\n\n**[Docs](https://docs.ag-ui.com)** · **[Examples](https://dojo.ag-ui.com)** · **[Spec](https://docs.ag-ui.com/spec/1.0)** · **[Discord](https://discord.gg/Jd3FzfdJa8)**\n\n**AG-UI is an open, lightweight, event-based protocol that standardizes how AI agents connect to user-facing applications.**\n\nAgents don't fit the request/response model. They stream tokens, call tools mid-response, update shared state, pause for a human, and spawn subagents, and every framework does it differently. AG-UI replaces that custom wiring with one bi-directional event stream: the agent emits typed events, and any client can render them, no matter which framework built the agent. The same agent can power a web app, a mobile app, a terminal, or Slack.\n\n> [!IMPORTANT]\n> **AG-UI 1.0 is here.** The protocol now has a stable, frozen [specification](https://docs.ag-ui.com/spec/1.0) backed by a JSON Schema, and the TypeScript, Python, and .NET SDKs are generated from it. 1.0 is backwards compatible in both directions: 0.x agents work with 1.0 clients and vice versa. [What changed →](https://docs.ag-ui.com/spec/1.0/changelog) · [Migration guide →](https://docs.ag-ui.com/migrating-to-1-0)\n\n## Quick start\n\n**Start a new app.** The CLI scaffolds a frontend ([CopilotKit](https://github.com/CopilotKit/CopilotKit) on Next.js, or a terminal client) wired to the agent framework you pick:\n\n```bash\nnpx create-ag-ui-app@latest\n```\n\nThen follow the printed next steps. The generated templates call OpenAI, so set your key before `npm run dev`:\n\n```bash\nexport OPENAI_API_KEY=\"sk-...\"\n```\n\n  Or speak the protocol directly: a 30-line agent server and client\n\nAn AG-UI agent is any HTTP endpoint that accepts a `RunAgentInput` and streams events back. No API keys needed for this one.\n\n**1. The agent (Python).** Requires Python 3.9+.\n\n```bash\npip install ag-ui-protocol fastapi uvicorn\n```\n\n```python\n# server.py\nimport uuid\n\nfrom fastapi import FastAPI, Request\nfrom fastapi.responses import StreamingResponse\nfrom ag_ui.core import (\n    PROTOCOL_VERSION,\n    RunAgentInput,\n    RunStartedEvent,\n    RunFinishedEvent,\n    TextMessageStartEvent,\n    TextMessageContentEvent,\n    TextMessageEndEvent,\n)\nfrom ag_ui.encoder import EventEncoder\n\napp = FastAPI()\n\n@app.post(\"/\")\nasync def run_agent(input_data: RunAgentInput, request: Request):\n    encoder = EventEncoder(accept=request.headers.get(\"accept\"))\n\n    async def events():\n        yield encoder.encode(RunStartedEvent(\n            thread_id=input_data.thread_id,\n            run_id=input_data.run_id,\n            protocol_version=PROTOCOL_VERSION,\n        ))\n        message_id = str(uuid.uuid4())\n        yield encoder.encode(TextMessageStartEvent(message_id=message_id, role=\"assistant\"))\n        for chunk in [\"Hello \", \"from \", \"AG-UI!\"]:\n            yield encoder.encode(TextMessageContentEvent(message_id=message_id, delta=chunk))\n        yield encoder.encode(TextMessageEndEvent(message_id=message_id))\n        yield encoder.encode(RunFinishedEvent(thread_id=input_data.thread_id, run_id=input_data.run_id))\n\n    return StreamingResponse(events(), media_type=encoder.get_content_type())\n```\n\n```bash\nuvicorn server:app --port 8000\n```\n\n**2. The client (TypeScript).** In a second terminal, in a new folder. Requires Node.js 20+.\n\n```bash\nnpm init -y && npm pkg set type=module\nnpm install @ag-ui/client tsx\n```\n\n```ts\n// client.ts\nimport { HttpAgent } from \"@ag-ui/client\";\n\nconst agent = new HttpAgent({ url: \"http://localhost:8000/\" });\n\nagent.addMessage({ id: crypto.randomUUID(), role: \"user\", content: \"Hi there!\" });\n\nawait agent.runAgent({}, {\n  onRunStartedEvent: ({ event }) => console.log(`run started (AG-UI ${event.protocolVersion})`),\n  onTextMessageContentEvent: ({ event }) => { process.stdout.write(event.delta); },\n  onRunFinishedEvent: () => console.log(\"\\nrun finished\"),\n});\n```\n\n```bash\nnpx tsx client.ts\n```\n\nYou should see `Hello from AG-UI!` stream in. Swap the server for any [supported framework](#integrations) and the client doesn't change.\n\n## Where AG-UI fits\n\nAG-UI is one of three open, complementary agentic protocols. **MCP** gives agents tools and context, **A2A** lets agents work with other agents, and **AG-UI** brings agents to users. A single agent often uses all three, and AG-UI can front agents that speak MCP or A2A. [Read more →](https://docs.ag-ui.com/agentic-protocols)\n\n> [!NOTE]\n> **AG-UI or A2UI?** They work together. [A2UI](https://github.com/go\n...(README truncated)",
+      "is_new": true,
+      "interest_hits": [
+        "ai",
+        "agent"
+      ],
+      "score": 37.23,
+      "summary": {
+        "one_liner": "AG-UI 是一个开放轻量事件协议，用统一双向事件流把任意 AI 代理接入 Web、移动、终端或 Slack 等前端应用。",
+        "highlights": [
+          "以双向事件流替代各框架自定义接线，代理发出类型化事件，任意客户端可渲染。",
+          "同一代理可服务 Web、移动、终端或 Slack等不同前端，客户端不因代理框架改变。",
+          "1.0 规范稳定冻结并有 JSON Schema，TS、Python、.NET SDK 由其生成，0.x 与 1.0 双向兼容。",
+          "代理只需 HTTP 端点接收 RunAgentInput 并流式返回事件；README 示例用 Python FastAPI 与 TypeScript HttpAgent 展示。"
+        ],
+        "why_watch": "适合希望统一代理与前端交互的前端、应用开发者及多代理/多框架项目；建议重点看 1.0 规范与迁移指南、SDK 生成方式，以及不同代理框架集成与客户端示例。",
+        "category": "AI 协议",
+        "risk_note": "主要依赖 HTTP 服务与代理实现，README 示例调用 OpenAI 需配置 API Key；具体生产成本、平台适配与安全合规需自行评估。",
+        "source": "llm",
+        "detailed_intro": "AI 代理常流式输出、工具调用、更新状态、暂停等待人工或派生子代理，各框架实现各异，导致前端需定制胶水。AG-UI 用类型化事件流统一代理与应用：代理端点接收 RunAgentInput 并流式返回事件，任何客户端都能渲染，代理不改也可接不同前端。它提供 1.0 稳定规范与 JSON Schema，TypeScript、Python、.NET SDK 据此生成，并可通过 CLI 脚手架或直接用 HTTP 端点与客户端通信。",
+        "tech_stack": [
+          "TypeScript",
+          "Python",
+          ".NET",
+          "JSON Schema",
+          "FastAPI / Uvicorn",
+          "HTTP 流式事件"
+        ],
+        "quick_start": "可用 npx create-ag-ui-app@latest 脚手架生成接入代理框架的前端并设置 OPENAI_API_KEY 后 npm run dev；也可 pip install ag-ui-protocol fastapi uvicorn 运行 Python 示例代理，再用 Node.js 20+ 安装 @ag-ui/client tsx 运行 TypeScript 客户端。"
+      },
+      "board_source": "每日趋势",
+      "full_name": "ag-ui-protocol/ag-ui"
+    },
+    {
+      "rank": 5,
+      "owner": "1jehuang",
+      "name": "jcode",
+      "url": "https://github.com/1jehuang/jcode",
+      "description": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows",
+      "language": "Rust",
+      "stars": 23053,
+      "forks": 2728,
+      "stars_today": 180,
+      "topics": [
+        "ai",
+        "ai-agent",
+        "ai-coding-agent",
+        "claude",
+        "cli",
+        "coding-agent",
+        "llm",
+        "mcp"
+      ],
+      "license_name": "MIT",
+      "homepage": "https://jcode.sh",
+      "readme_excerpt": "# jcode\n\n   High-performance coding agents.\n  Run agents in parallel with one shared background process.\n\n    jcode performance demonstration (1x speed)\n\n## Installation\n\n```bash\n# macOS & Linux\ncurl -fsSL https://jcode.sh/install | bash\n```\n\n**Windows:** Open PowerShell (not Git Bash) and run:\n\n```powershell\nirm https://jcode.sh/install.ps1 | iex\njcode\n```\n\nThe installer picks x64 or ARM64 automatically. You can use your existing terminal. See [Windows setup and troubleshooting](docs/WINDOWS.md) if `jcode` is not found.\n\nWant to switch to prereleases (Linux x86_64) and live-update running sessions? Run:\n\n```bash\ncurl -fsSL https://jcode.sh/install | bash -s -- --prerelease\n```\n\nAlready on a recent build? You can also run `jcode update --prerelease` (or `/update prerelease` inside jcode), and switch back anytime with `jcode update --stable` (or `/update stable`). See [Update channels](docs/UPDATE_CHANNELS.md) and [Linux self-dev prereleases](RELEASING.md#linux-self-dev-prereleases).\n\n**Video input:** Drop a clip into the terminal or run `jcode run --video clip.mp4 'What changes on screen?'`. GPT-6.3 Astra with an OpenAI API key can request frames and audio. A ChatGPT/Codex sign-in gets timestamped frames **without audio**. See [video attachments](docs/VIDEO_INPUT.md) for setup, other models and limits.\n\n## Benches\n\n### RAM per additional session\n\nTen headless sessions used **62.02 MiB total** in our five-turn scripted test on December 20, 2026. The median cost per additional session fell from 1.41 MiB to **0.67 MiB**.\n\n| Workload | Total, 1 session | Total, 10 sessions | Extra, before | Extra, after |\n|:--|--:|--:|--:|--:|\n| Headless, five turns | 56.09 MiB | 62.02 MiB | 1.41 MiB | **0.67 MiB** |\n| Local terminal, five turns | 94.25 MiB | 159.09 MiB | 8.89 MiB | **7.21 MiB** |\n| Fresh local terminal | 86.12 MiB | 145.01 MiB | 7.49 MiB | **6.55 MiB** |\n| Fresh serverless terminal | 84.00 MiB | 148.90 MiB | 8.01 MiB | **7.19 MiB** |\n\nBoth totals are for the optimized build and include its shared daemon. Each value is the median of five runs on Linux. “Extra” is **(PSS for 10 − PSS for 1) ÷ 9** per run, where PSS is proportional set size.\n\nFive-turn sessions used scripted model replies and real tools. Fresh terminals accepted input but ran no turns. Serverless counts client-side memory only.\n\n[Method and reproduction steps](docs/benchmarks/session-pss-2026-12-20.md) · [Raw measurements (KiB)](docs/benchmarks/session-pss-2026-12-20.csv) · [Chart](https://jcode.sh/#benchmarks)\n\n October 21, 2026 snapshot: comparison with other tools\n\nThe earlier headless comparison used live models. The scripted December test compared two jcode builds only.\n\n#### Headless RAM\n\n| Tool | First session | Each additional session | Comparison (additional) |\n|---|---|---|---|\n| **jcode** | **71.3 MB** | **~3.3 MB** | baseline |\n| **OpenCode** | 637.1 MB | ~5.9 MB | **1.8× more RAM** |\n| **pi** | 84.0 MB | ~79.6 MB | **24.1× more RAM** |\n| **Claude Code** | 272.9 MB | ~169.3 MB | **51.3× more RAM** |\n| **Codex CLI** | 398.6 MB | ~194.1 MB | **58.8× more RAM** |\n\n[Original headless benchmark](https://github.com/1jehuang/jcode/blob/e168c36cd92d9eadee3cd5386392920a1f393e49/scripts/bench_headless_memory.py).\n\n#### Time to first input\n\nTime until typed text appears on screen, across 10 interactive launches.\n\n| Tool | Time to first input | Comparison |\n|---|---|---|\n| **jcode** | **19.1 ms** | baseline |\n| **pi** | 596.4 ms | **31.2× slower** |\n| **Codex CLI** | 905.8 ms | **47.4× slower** |\n| **OpenCode** | 1047.9 ms | **54.9× slower** |\n| **Claude Code** | 3512.8 ms | **183.9× slower** |\n\n## Screenshots\n\n[Browse the interactive gallery on jcode.sh](https://jcode.sh/#screenshots).\n\n         Inline images\n         Resume menu\n\n         Inline LaTeX\n         Cache cold notification\n\n## Swarm\n\nSpawn two or more agents in the same repo, and they will automatically be managed by the server to allow native collaboration. When agent A edits a file that agent B has read (code shifting under its feet), the server notifies agent B. Agent B can ignore it if it is not relevant, or it can check the diff to make sure that it doesn't conflict. Each agent has messaging abilities, capable of DMing just one agent, broadcasting to all other agents hosted by the server, or just agents working in that repo. This allows you to spawn multiple sessions in the same repo, and have all conflicts automatically resolved.\n\nAgents are also able to spawn their own swarms autonomous\n...(README truncated)",
+      "is_new": true,
+      "interest_hits": [
+        "ai",
+        "agent",
+        "llm",
+        "mcp",
+        "cli"
+      ],
+      "score": 41.72,
+      "summary": {
+        "one_liner": "Rust 编写的高性能编码代理 harness，支持多代理并行运行并共享后台进程，面向重度多代理开发工作流。",
+        "highlights": [
+          "多个代理可在同一仓库并行运行，由服务器自动管理并支持原生协作。",
+          "代理可互发消息：单个代理私聊、广播给服务器所有代理或仅同一仓库代理。",
+          "当代理 A 编辑了代理 B 已读文件导致代码变化时，服务器通知 B，可忽略或检查 diff 避免冲突。",
+          "README 称其内存与启动性能较其他工具更优：10 个无头会话总计 62.02 MiB，首次输入 19.1 ms（测试口径与日期需注意）。"
+        ],
+        "why_watch": "适合关注多代理编码协作、终端代理工具和 Rust 性能的开发者。建议重点看 Swarm 协作/冲突处理文档、更新渠道与 Windows 设置，以及 README 所附基准测试的复现方法与测试条件。",
+        "category": "AI 编码代理",
+        "risk_note": "README 未说明完整限制；使用视频输入可能依赖 OpenAI API key 或 ChatGPT/Codex 登录，模型与功能支持存在差异。",
+        "source": "llm",
+        "detailed_intro": "jcode 是一个用 Rust 编写的编码代理运行环境，核心特点是让多个代理在同一个仓库中并行运行，并由一个共享的后台进程统一管理。代理之间可互相消息、DM 或广播；当一个代理编辑了另一个代理已读文件导致代码变化时，服务器会通知该代理，可忽略或检查 diff 避免冲突。README 还提到视频输入、更新渠道和内存/启动时间基准测试，运行形态主要是终端 CLI。",
+        "tech_stack": [
+          "Rust",
+          "CLI",
+          "MCP",
+          "LLM",
+          "AI Agent",
+          "Coding Agent"
+        ],
+        "quick_start": "macOS/Linux 可执行 curl -fsSL https://jcode.sh/install | bash 安装；Windows 需在 PowerShell 中运行 irm https://jcode.sh/install.ps1 | iex 并执行 jcode。安装器自动选择 x64 或 ARM64，可使用现有终端。"
+      },
+      "board_source": "每日趋势",
+      "full_name": "1jehuang/jcode"
+    },
+    {
+      "rank": 6,
+      "owner": "antirez",
+      "name": "ds4",
+      "url": "https://github.com/antirez/ds4",
+      "description": "DeepSeek 4 Flash and PRO local inference engine for Metal, CUDA and ROCm",
+      "language": "C",
+      "stars": 25045,
+      "forks": 2459,
+      "stars_today": 202,
+      "topics": [],
+      "license_name": "MIT",
+      "homepage": "",
+      "readme_excerpt": "**DwarfStar** aims to be the best way to run a few excellent large\nlanguage models on consumer hardware (that is, hardware that people\ncan actually own). To reach this goal, we are building\na small native inference engine optimized first for\n**DeepSeek V4 Flash** (including the experimental vision model),\n**DeepSeek V4.1 Flash** (Metal, and text inference on CUDA),\n**[Mistral 5 Nano and Flash](docs/MODELS.md#mistral-5)** (text and vision on Metal, CUDA and ROCm),\nand additionally **GLM 5.2 and 5.3**, **GLM 5.3 Flash** and\n**DeepSeek V4 PRO**, and **Qwen3.8 Flash Next** (Metal, CUDA and ROCm on Strix Halo).\nIf you want a smaller model that answers quickly, we also support\n**Qwen4-35B-A3B** for text and images on Metal, CUDA and ROCm.\nThe code is self-contained and\ndeliberately narrow, not a general GGUF runner: you need to use the\nGGUF files the project produces, that are part of the project\nitself.\n\nWe test things in integration: model loading, prompt rendering,\ntool calls, KV state, the HTTP server, and the coding agent are built and tested together.\nThe repository also includes tools and data for GGUF, imatrix, quality, and speed.\n\n## Supported hardware\n\n* **Metal**, the primary target, on Macs with 64 GB (for Qwen Flash next) and 96 GB or more (for DeepSeek and GLM). Smaller machines can use SSD streaming. SSD streaming is also needed in order to run very large models such as full GLM 5.x (not Flash) on 128GB systems.\n* **NVIDIA CUDA**, the DGX Spark is our main gaol. DwarfStar also supports multi-GPU systems that are not supported by other backends, for instance it can run DeepSeek v4 Flash on Ada Lovelace cards.\n* **ROCm** on Strix Halo systems such as the Framework Desktop.\n\nThis project would not exist without **llama.cpp and GGML**, make sure to read\nthe acknowledgements section, a big thank you to Georgi Gerganov and all the\nother contributors.\n\n**Model support is intentionally opportunistic**. The project follows the best open\nweights for useful local machine sizes, especially 128 GB laptops and 256/512 GB\nworkstations. A model may be removed when a better replacement arrives.\n\n# So, what can I do with this software?\n\n* You can run a very capable models in your consumer hardware, a MacBook, a DGX Spark, or a Strix Halo for example. Even if you have not enough RAM, with SSD streaming, you can run it at a decent speed.\n* You can use multiple CUDA cards as a multi-user LLM server. Ada Lovelace, including L40S, is supported: newer models can run here even when their other inference implementations require newer GPUs. Our eight-L40S Flash setup has reached about 126 t/s aggregate generation with 16 sessions.\n* Using two 128 GB Macs connected with RDMA, you can run 4-bit DeepSeek Flash or GLM 5.3 Flash with tensor parallelism. Larger GLM 5.2 quants need larger machines, such as Mac Studios.\n* You can also use pipeline paralellism to glue together multiple systems to sum their RAM and run larger models.\n\n## Motivations\n\n* Capable open-weight models now fit on high-end personal machines.\n* DeepSeek V4 Flash and PRO, GLM 5.2, tolerate aggressive routed-expert quantization.\n* Compressed KV caches and fast local SSDs make long contexts practical.\n* The idea of an inference system specialized for a few models.\n\n# AI full disclosure\n\n* This software is developed with **strong assistance from AI coding agents** and with humans leading the ideas, testing, and debugging. We say this openly because it shaped how the project was built. If you are not happy with AI-developed code, this software is not for you. The acknowledgement below is equally important: this would not exist without `llama.cpp` and GGML, largely written by hand.\n\n## Acknowledgements to llama.cpp and GGML\n\n`ds4.c` does not link against GGML, but it **exists thanks to the path opened by the\nllama.cpp project and the kernels, quantization formats, GGUF ecosystem, and hard-won\nengineering knowledge developed there**.\nWe are thankful and indebted to [`llama.cpp`](https://github.com/ggml-org/llama.cpp)\nand its contributors. Their implementation, kernels, tests, and design choices were\nan essential reference while building this DeepSeek V4 specific inference path.\nSome source-level pieces are retained or adapted here under the MIT license: GGUF\nquant layouts and tables, CPU quant/dot logic, and certain kernels. For this\nreason, and because we are genuinely grateful, we keep the GGML authors copyright\nnotice in our `LICENSE` file.\n\n## Status\n\nThe software is curre\n...(README truncated)",
+      "is_new": false,
+      "interest_hits": [],
+      "score": 19.81,
+      "summary": {
+        "one_liner": "面向消费级硬件的本地大模型推理引擎，专注 DeepSeek V4 Flash/PRO 等模型，支持 Mac Metal、NVIDIA CUDA 与 ROCm。",
+        "highlights": [
+          "以少数模型为核心优化，支持 DeepSeek V4 Flash/PRO、GLM 5.x、Mistral 5 与 Qwen3.8 Flash Next，含文本与视觉能力。",
+          "支持 Metal、CUDA 与 ROCm；Mac 主要面向 64GB/96GB 以上内存，CUDA 支持 Ada Lovelace（如 L40S）及多卡，ROCm 支持 Strix Halo。",
+          "提供 SSD 流式加载以运行超出内存容量的模型；两台 128GB Mac 经 RDMA 可做张量并行，多卡可作为多用户 LLM 服务器。",
+          "README 称其八卡 L40S Flash 配置实测约 126 t/s 聚合生成速度、16 会话；并提供 GGUF、imatrix、质量与速度相关工具数据。"
+        ],
+        "why_watch": "适合希望在 Mac、DGX Spark、Strix Halo 等消费/工作站硬件上运行前沿开放权重模型的开发者与部署者；进仓库可重点看模型支持与量化说明、GGUF 生成/流式加载文档，以及多卡与 HTTP 服务的集成测试。",
+        "category": "本地推理",
+        "risk_note": "仅支持项目特定 GGUF 与少数模型，并非通用 GGUF 运行器；依赖 llama.cpp/GGML 生态，部分大模型需大内存或 SSD 流式，硬件与量化配置要求高。",
+        "source": "llm",
+        "detailed_intro": "DwarfStar 是一个自包含的原生推理引擎，面向个人可拥有的硬件，优先优化 DeepSeek V4 Flash（含实验性视觉模型）、V4.1 Flash、Mistral 5、GLM 5.x 及 Qwen3.8 Flash Next 等少数模型。它不是通用 GGUF 运行器，只能使用项目自行提供的 GGUF 文件；集成测试覆盖模型加载、提示渲染、工具调用、KV 状态、HTTP 服务器与编程代理。运行形态可配合 HTTP 服务器作为多用户 LLM 服务，并支持 SSD 流式加载、张量并行与流水线并行。",
+        "tech_stack": [
+          "C",
+          "Metal",
+          "CUDA",
+          "ROCm",
+          "GGUF",
+          "HTTP 服务器"
+        ],
+        "quick_start": "README 节选未给出具体安装或启动命令；需使用项目自行提供的 GGUF 模型文件，并在支持 Metal、CUDA 或 ROCm 的硬件上运行。"
+      },
+      "board_source": "每日趋势",
+      "full_name": "antirez/ds4"
+    },
+    {
+      "rank": 7,
+      "owner": "sickn33",
+      "name": "agentic-awesome-skills",
+      "url": "https://github.com/sickn33/agentic-awesome-skills",
+      "description": "3,823+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+      "language": "Python",
+      "stars": 52773,
+      "forks": 7646,
+      "stars_today": 613,
+      "topics": [
+        "agent-skills",
+        "agentic-skills",
+        "ai-agent-skills",
+        "ai-agents",
+        "ai-coding",
+        "ai-workflows",
+        "antigravity",
+        "antigravity-skills"
+      ],
+      "license_name": "MIT",
+      "homepage": "https://aaskills.tech/",
+      "readme_excerpt": "# Agentic Awesome Skills | AI Skills & AAS Core\n\nAgentic Awesome Skills is a library of 3,882+ installable skills for AI coding agents. Each `SKILL.md` file gives your agent a repeatable way to tackle a task, from reviewing a pull request to planning a database migration.\n\n### Start here\n\n        Install AAS Core for Codex and ChatGPT ↗\n      Find and compare skills without leaving your chat.\n       Try “Which skill should I use for an accessibility audit of my website?”\n\n- [**Browse the catalog**](https://aaskills.tech/core/) by topic or explore the [full index on GitHub](CATALOG.md).\n- [**Install individual skills**](#install-selected-skills-directly) with GitHub CLI and pin them to a release.\n- **Run AAS Core locally** with [Codex](https://aaskills.tech/docs/codex-cli-skills/) or [Claude Code](https://aaskills.tech/docs/claude-code-skills/).\n\n💬 [**Join AAS Discussions**](https://github.com/sickn33/agentic-awesome-skills/discussions) · [Introduce yourself](https://github.com/sickn33/agentic-awesome-skills/discussions/3424) · [Ask a question](https://github.com/sickn33/agentic-awesome-skills/discussions/categories/q-a) · [Share your project](https://github.com/sickn33/agentic-awesome-skills/discussions/3425)\n\n### Compatible tools\n\n         Codex\n         Claude Code\n         Cursor\n         Gemini CLI\n\n         GitHub Copilot\n         Antigravity\n         Kiro\n         OpenCode\n\n         Autohand Code\n         Orca\n         Capy\n         T3 Code\n\n### About the project\n\n- **Name** · Agentic Awesome Skills (AAS), formerly **Antigravity Awesome Skills**.\n- **Official links** · [GitHub repository](https://github.com/sickn33/agentic-awesome-skills) · [aaskills.tech](https://aaskills.tech/) · [Workbench](https://aaskills.tech/workbench/)\n- **Licenses** · [MIT](LICENSE) for original code, [CC BY 4.0](LICENSE-CONTENT) for original writing. [Third-party terms](#license) apply to imported skills.\n- **Research** · [Explore studies using AAS and cite the corpus](#aas-for-researchers).\n- **Independence** · AAS is community-run and unaffiliated with any company or organization.\n\n  Release and distribution details\n\n**Current release: V22.9.0.** AAS Core supports local catalog inspection, agent-owned selection, stack validation, and plan preview. Apply and recovery remain experimental. [Read the AAS Core preview guide](docs/users/aas-core.md) for local MCP setup and exact trust boundaries.\n\n[GitHub Releases](https://github.com/sickn33/agentic-awesome-skills/releases/latest) include AAS Core and its catalog. [Prepare a release checkout](docs/users/getting-started.md#prepare-the-github-release-checkout) to run Core locally. npm publication of `aas_core` is permanently disabled.\n\nThis README tracks `main`. Features listed under [Unreleased](CHANGELOG.md#unreleased) require a later release.\n\n## Table of Contents\n\n- [Watch the Introduction](#watch-the-introduction)\n- [Support the Project](#support-the-project)\n- [AAS Core: Agent-First Preview](#aas-core-agent-first-preview)\n- [Installation](#installation)\n- [Choose Your Tool](#choose-your-tool)\n- [Recommended Specialized Plugins](#recommended-specialized-plugins)\n- [Bundles & Workflows](#bundles--workflows)\n- [Browse 3,882+ Skills](#browse-3882-skills)\n- [Troubleshooting](#troubleshooting)\n- [Stable Skills Manifest v1](#stable-skills-manifest-v1)\n- [AAS for Researchers](#aas-for-researchers)\n- [Contributing](#contributing)\n- [Community](#community)\n- [Credits & Sources](#credits--sources)\n- [Top Contributors](#top-contributors)\n- [Repo Contributors](#repo-contributors)\n- [Star History](#star-history)\n- [License](#license)\n\n## Watch the Introduction\n\nIn under a minute, learn what a skill is, how AI assistants reuse it, and how AAS Core helps you review which skills to install. Includes English narration and captions.\n\nhttps://github.com/user-attachments/assets/79fe60fd-2096-4e0d-81ad-b8159612f976\n\n[Explore the AAS library](https://aaskills.tech/).\n\n## Support the Project\n\nIf a skill saved you time, you can help us review new submissions, test the tools, and publish releases.\n\n**[Sponsor AAS on GitHub](https://github.com/sponsors/sickn33)**\n\n### Project supporters\n\n         Codex for OSS\n\n         Snyk\n         BrowserStack\n\n         bf16.ai\n\n*Inference supported by [bf16.ai](https://bf16.ai) (1M-context uncensored LLM API · Zero Data Retention)*\n\n*[Leaflow](https://leaflow.net) supports cross-model and defensive testing of AAS skills with API credits and Cyber models.*\n\n*Security tooling\n...(README truncated)",
+      "is_new": false,
+      "interest_hits": [
+        "ai",
+        "agent",
+        "mcp",
+        "cli",
+        "python"
+      ],
+      "score": 35.45,
+      "summary": {
+        "one_liner": "一个含 3,800+ 可安装 AI 代理技能的库，面向 Claude Code、Codex、Cursor 等编码代理，提供可复用的任务流程。",
+        "highlights": [
+          "收录 3,882+ 可安装技能，每个 SKILL.md 定义代理处理具体任务的可重复流程。",
+          "AAS Core 支持本地目录检查、代理自主选择、技术栈校验和计划预览。",
+          "安装与分发支持 GitHub CLI 单技能安装并固定到发布版本，同时提供 CLI、MCP 和插件。",
+          "兼容 Codex、Claude Code、Cursor、Gemini CLI、GitHub Copilot、Antigravity、Kiro、OpenCode 等工具。"
+        ],
+        "why_watch": "适合使用上述编码代理、希望复用代理工作流的开发者。建议重点看 AAS Core 预览说明、信任边界、技能目录与安装/回滚文档，并注意 Apply 与 recovery 仍处实验阶段。",
+        "category": "AI Agent",
+        "risk_note": "AAS Core 仍为预览，Apply 与 recovery 实验性；npm 发布已永久禁用，且部分技能含第三方许可条款。",
+        "source": "llm",
+        "detailed_intro": "AAS 是一个技能库：每个 SKILL.md 给代理一个可重复执行的任务方法，从审查 PR 到规划数据库迁移。用户可按主题浏览目录、用 GitHub CLI 安装单个技能并固定到发布版本，也可运行 AAS Core 做本地目录发现、由代理自行选择并预览计划；支持 Codex、Claude Code、Cursor、Gemini CLI 等工具，提供 CLI、MCP 和插件形态。",
+        "tech_stack": [
+          "Python",
+          "SKILL.md",
+          "GitHub CLI",
+          "MCP",
+          "CLI",
+          "Plugins"
+        ],
+        "quick_start": "README 提到可用 GitHub CLI 安装单个技能并固定到发布版本；也可运行 AAS Core 并按文档配置 Codex 或 Claude Code。具体命令以 README 安装章节和发布版本为准。"
+      },
+      "board_source": "每日趋势",
+      "full_name": "sickn33/agentic-awesome-skills"
+    },
+    {
+      "rank": 8,
+      "owner": "google-research",
+      "name": "harness2",
+      "url": "https://github.com/google-research/harness2",
+      "description": "",
+      "language": "Python",
+      "stars": 30905,
+      "forks": 3076,
+      "stars_today": 352,
+      "topics": [],
+      "license_name": "Apache-2.0",
+      "homepage": "",
+      "readme_excerpt": "Recursive Agent Harnessing for an Open World\n\nA **harness** is the system around a model that enables it to act as an agent:\nprompts, tools, memory, skills, orchestration, and more. **Harnessing** is the\nprocess of optimizing that system.\n\nHarness² is a plug-and-play framework for **recursive agent harnessing** in an\nopen world, where agents encounter tasks unseen during harness design. It\nconnects two levels of recursion while keeping model weights fixed:\n\n* **Task-level recursion** refines the execution harness for the current task\n  through a contrastive **Propose–Probe–Compose** step: propose edits, probe\n  their effects on the same task, and compose a refined harness from behavioral\n  contrasts between executions, without ground-truth feedback.\n* **Harnessing-level recursion** updates a persistent *improvement harness*\n  with adopted harnesses and evidence-supported lessons from each task to guide\n  future refinement.\n\nAcross three professional benchmarks and four model–harness configurations, a\nsingle Harness² step improves GLM-5 and Gemini 3.5 Flash over their base\nharnesses, with gains of up to 11.5 points on WorkBuddy-Bench, 4.5 points on\nJobBench, and 11.8 percentage points on LAB's partial pass rate. Increasing the\ntask-level recursion budget brings further gains.\n\nThe release supports **parallel and sequential recursion**, **OpenCode and\nCodex executors**, and **JobBench, LAB, and WorkBuddy-Bench**.\n\n## Video overview\n\nhttps://github.com/user-attachments/assets/76b10548-b14b-4c8f-9aa5-a93662df4d56\n\n## Contents\n\n- [Video overview](#video-overview)\n- [Harness components](#harness-components)\n- [Install](#install)\n- [Run a benchmark](#run-a-benchmark)\n- [Experiments](#experiments)\n- [Web access](#web-access)\n- [Results and resume](#results-and-resume)\n- [Citation](#citation)\n- [Contributing](#contributing)\n- [License](#license)\n- [Disclaimer](#disclaimer)\n\n## Harness components\n\nHarness² exposes eight editable components around the model: **system prompt,\nguardrails, memory, tool guidance, subagents, skills, scripts, and plugins**.\nThey control context construction, the tool interface, delegation, and behavior\ninside the tool loop.\n\n## Install\n\nUse **Linux, Python 3.12, and [uv](https://docs.astral.sh/uv/getting-started/installation/)**.\nFrom the repository root:\n\n```bash\nuv venv --python 3.12 .venv\nsource .venv/bin/activate\nuv pip install -e '.[render]'\nharness2-demo --output runs/demo --k 2\n```\n\nThe local demo runs both recursion modes with deterministic editors and real\nPython executions. It requires no model credentials.\n\nFor model-backed benchmarks, install **Node.js 20+, the Google Cloud CLI**, and\nthe [benchmark dependencies](docs/SETUP.md#requirements). LAB needs Pandoc and\nPoppler; WorkBuddy-Bench needs Docker. Then configure your models:\n\n```bash\ncp .env.example .env\n# Edit .env with your Vertex AI project and model IDs.\ngcloud auth application-default login\n```\n\nSee the [setup guide](docs/SETUP.md) for model settings, authentication\nalternatives, and the [Codex executor](docs/SETUP.md#codex-executor).\n\n## Run a benchmark\n\nThe following example installs LAB and runs one task, then evaluates and reports\nits result. Model-backed runs incur API costs; start with a small task selection.\n\n```bash\nharness2-setup lab\nharness2-check --bench lab\nharness2 --bench lab --k 1 --mode parallel \\\n  --only-domains antitrust-competition --max-tasks 1\nharness2-judge --bench lab --k 1 --mode parallel\nharness2-report --bench lab --k 1 --mode parallel\n```\n\nSequential recursion runs the same commands with `--mode sequential`. `--k` is\nthe task-level recursion budget; see [Experiments](#experiments). Judging and\nreporting must use the same benchmark, executor, subset, `--k`, `--mode`, and\nseed as the refinement run. Add `--dry-run` to `harness2` to preview task\nselection without model calls.\n\n| Benchmark | Tasks | Install | Guide |\n|---|---|---|---|\n| JobBench | Professional work | `harness2-setup jb` | [JobBench](docs/BENCHMARKS.md#jobbench) |\n| LAB | Legal work | `harness2-setup lab` | [LAB](docs/BENCHMARKS.md#lab) |\n| WorkBuddy-Bench | Office, web, and code | `harness2-setup wb` | [WorkBuddy](docs/BENCHMARKS.md#workbuddy-bench) |\n\nChoose one benchmark per command. WorkBuddy also takes `--subset office`,\n`--subset web`, or `--subset code` on every command after setup. The\n[benchmark guides](docs/BENCHMARKS.md) cover each one's data, domains, and\ngrading.\n\n## Experiments\n\nScale task-level recursion in two ways: **paralle\n...(README truncated)",
+      "is_new": true,
+      "interest_hits": [
+        "python"
+      ],
+      "score": 29.41,
+      "summary": {
+        "one_liner": "Google 开源的递归 Agent 框架 Harness²，通过任务级与框架级双层递归优化提示、工具、记忆等组件，让模型在未见过任务上持续提升代理表现。",
+        "highlights": [
+          "任务级递归通过 Propose–Probe–Compose 提出 harness 编辑、在同一任务上探针执行对比，并组合成改进版 harness，不依赖真值反馈。",
+          "框架级递归把采纳的 harness 与证据支持的经验写入持久改进 harness，用于引导后续任务的自动改进。",
+          "在三个专业基准和四个模型–harness 配置中，单步提升 GLM-5 与 Gemini 3.5 Flash 相对基础 harness 的表现，最高分别达 11.5 分、4.5 分和 11.8 个百分点。",
+          "支持并行与顺序递归、OpenCode 与 Codex 执行器，并覆盖 JobBench、LAB 与 WorkBuddy-Bench；任务级递归预算增加可带来进一步收益。"
+        ],
+        "why_watch": "适合研究 Agent 自我改进、harness 设计与专业基准评测的开发者与研究者；建议重点看 harness 八个可编辑组件、Propose–Probe–Compose 实现、递归预算与并行/顺序模式，以及各基准的数据与评分说明。",
+        "category": "AI Agent",
+        "risk_note": "模型基准调用会产生 API 费用；LAB 需 Pandoc 与 Poppler，WorkBuddy-Bench 需 Docker，模型与执行器配置较复杂。",
+        "source": "llm",
+        "detailed_intro": "Harness² 是一个即插即用的递归 Agent 框架，围绕固定模型权重优化“harness”（系统提示、护栏、记忆、工具引导、子代理、技能、脚本与插件）。任务级递归用对比式 Propose–Probe–Compose 提出编辑、在同一任务上探针效果并据此组合成改进版 harness，无需真值反馈；框架级递归则把采纳的 harness 与有证据的经验写入持久改进 harness，指导后续任务。支持并行/顺序递归、OpenCode 与 Codex 执行器，以及 JobBench、LAB、WorkBuddy-Bench 三个专业基准，通常以 CLI 命令运行。",
+        "tech_stack": [
+          "Python",
+          "uv",
+          "Node.js",
+          "Google Cloud CLI / Vertex AI",
+          "OpenCode",
+          "Codex"
+        ],
+        "quick_start": "需 Linux、Python 3.12 与 uv：在仓库根目录执行 uv venv --python 3.12 .venv、source .venv/bin/activate、uv pip install -e '.[render]'，再运行 harness2-demo --output runs/demo --k 2；本地演示无需模型凭据。模型基准还需 Node.js 20+、Google Cloud CLI、相关依赖并配置 .env 与 gcloud 认证。"
+      },
+      "board_source": "每日趋势",
+      "full_name": "google-research/harness2"
+    },
+    {
+      "rank": 9,
+      "owner": "SnailSploit",
+      "name": "Claude-Red",
+      "url": "https://github.com/SnailSploit/Claude-Red",
+      "description": "claude-red is a curated library of offensive security skills designed for the Claude skills system. Each skill is a structured SKILL.md file that primes Claude with expert-level methodology for a specific attack surface — from SQLi to shellcode, EDR evasion to exploit development.",
+      "language": "Python",
+      "stars": 12960,
+      "forks": 1841,
+      "stars_today": 188,
+      "topics": [
+        "claude-ai",
+        "claude-pt",
+        "claude-skills",
+        "redteam",
+        "redteam-tools",
+        "skills"
+      ],
+      "license_name": "MIT",
+      "homepage": "",
+      "readme_excerpt": "# claude-red\n\n**Offensive security skills for Claude — drop-in `SKILL.md` files that turn Claude into a context-aware red team operator.**\n\n[Overview](#overview) • [Quickstart](#quickstart) • [Categories](#categories) • [Skill Index](#skill-index) • [Roadmap](#roadmap) • [Contributing](#contributing)\n\n---\n\n## Overview\n\n`claude-red` is a curated library of offensive security skills for the [Claude Skills system](https://docs.claude.com). Each skill is a structured `SKILL.md` file that primes Claude with expert-level methodology for a specific attack surface — from SQL injection to shellcode, EDR evasion to ADCS abuse.\n\nDrop a skill into your Claude environment and it behaves like a domain specialist: it knows the techniques, the tooling, the edge cases, and the escalation paths. Skills load on demand based on conversational triggers — you don't pay context for skills you aren't using.\n\n**Use cases:** authorized red team engagements, bug bounty triage, security research, CTF preparation, operator training, and methodical attack surface exploration.\n\n**for our actual research using skills -> https://snailsploit.com**\n---\n\n## Quickstart\n\n### Claude Skills System (Recommended)\n\n```bash\ngit clone https://github.com/SnailSploit/claude-red ~/.claude/skills/claude-red\n```\n\nClaude auto-loads matching skills based on conversational triggers (e.g., mentioning SQL injection loads `offensive-sqli`).\n\nTo install a single category:\n\n```bash\ngit clone --filter=blob:none --sparse https://github.com/SnailSploit/claude-red\ncd claude-red && git sparse-checkout set Skills/web Skills/active-directory\n```\n\n### Claude Code\n\n```bash\ncat Skills/web/offensive-sqli/SKILL.md | claude --system-file -\n\ncat Skills/active-directory/**/SKILL.md | claude --system-file -\n```\n\n### Claude.ai (Manual)\n\nPaste the contents of a `SKILL.md` into a Project's system prompt or prepend it to your conversation.\n\n### Install Script\n\n```bash\n./install.sh                           # interactive\n./install.sh --target ~/.claude/skills # explicit target\n./install.sh --category web            # single category\n```\n\n---\n\n## Categories\n\n| Category | Skills | Focus |\n|---|---:|---|\n| [Web Application](#web-application) | 16 | OWASP Top 10, business logic, advanced web vulnerability classes |\n| [Auth & Identity](#auth--identity) | 2 | JWT exploitation, OAuth/OIDC abuse |\n| [Active Directory](#active-directory) | 1 | On-prem AD attack methodology |\n| [Wireless](#wireless) | 14 | 802.11, WPA2/3, EAP, WPS, evil-twin, BLE, Zigbee, Z-Wave, LoRa, sub-GHz |\n| [Cloud](#cloud) | 1 | AWS, Azure, GCP attack paths |\n| [Mobile](#mobile) | 1 | Android and iOS application testing |\n| [IoT & Embedded](#iot--embedded) | 1 | Hardware, firmware, RTOS, ICS/OT |\n| [Infrastructure & Red Team](#infrastructure--red-team) | 7 | Initial access, EDR evasion, advanced red team operations, Windows internals |\n| [Exploit Development](#exploit-development) | 6 | Stack/heap corruption, ROP, mitigations, crash analysis, TOCTOU |\n| [Fuzzing & Vulnerability Research](#fuzzing--vulnerability-research) | 4 | libFuzzer, AFL++, coverage-guided fuzzing, vulnerability taxonomy |\n| [Reconnaissance](#reconnaissance) | 2 | OSINT tooling and structured intelligence collection |\n| [API Security](#api-security) | 2 | REST/gRPC/WebSocket testing, business logic abuse |\n| [Container & Kubernetes](#container--kubernetes) | 2 | Container escape, Kubernetes cluster exploitation |\n| [CI/CD & Pipeline](#cicd--pipeline) | 2 | Pipeline exploitation, secrets extraction |\n| [Cryptography](#cryptography) | 2 | Cryptographic implementation attacks, TLS/SSL |\n| [Privilege Escalation](#privilege-escalation) | 2 | Linux and Windows privilege escalation |\n| [Post-Exploitation](#post-exploitation) | 3 | Lateral movement, persistence mechanisms, data exfiltration |\n| [Forensics & C2](#forensics--c2) | 2 | Anti-forensics tradecraft, C2 framework operations |\n| [Supply Chain](#supply-chain) | 2 | Supply chain attacks, dependency confusion |\n| [Social Engineering](#social-engineering) | 2 | Phishing campaigns, physical/vishing/smishing |\n| [Network Attacks](#network-attacks) | 1 | Layer 2/3 attacks, MITM, protocol poisoning |\n| [AI Security](#ai-security) | 1 | Prompt injection, jailbreaking, RAG poisoning |\n| [Utility](#utility) | 2 | Fast triage checklists, professional reporting |\n\n---\n\n## Skill Index\n\n### Web Application\n\n`Skills/web/`\n\n| Skill | Description |\n|---|---|\n| [`offensive-sqli`](Skills/web/offensive-sqli/SKILL.md) | SQL injecti\n...(README truncated)",
+      "is_new": true,
+      "interest_hits": [
+        "ai",
+        "python"
+      ],
+      "score": 32.75,
+      "summary": {
+        "one_liner": "面向 Claude 的红队技能库：用结构化 SKILL.md 提示 Claude 处理 SQLi、shellcode、EDR 规避等攻击面，适合授权渗透与安全研究。",
+        "highlights": [
+          "以 SKILL.md 结构化提示词 priming Claude，覆盖从 SQLi 到 shellcode、EDR 规避到 ADCS 滥用的攻击面。",
+          "技能按对话触发按需加载，未使用技能不占用上下文，降低提示成本。",
+          "提供 20+ 分类与技能索引，含 Web、无线、AD、云、移动、IoT、漏洞开发、AI 安全等方向。",
+          "支持 Claude Skills、Claude Code、Claude.ai 手动粘贴及 install.sh 安装，部署灵活。"
+        ],
+        "why_watch": "适合红队、漏洞赏金、安全研究与 CTF 训练者，关注 Claude 辅助攻击方法论的落地。建议重点看 Skills 目录下各攻击面的 SKILL.md 内容、触发条件与安装/加载方式，并结合授权环境验证。",
+        "category": "AI 安全工具",
+        "risk_note": "内容面向攻击方法，仅适合授权测试与研究；依赖 Claude 服务/模型能力，具体效果与合规风险需自行评估。",
+        "source": "llm",
+        "detailed_intro": "claude-red 是一个精选的越权安全技能库，每个技能都是一个 SKILL.md 文件，用于引导 Claude 掌握特定攻击面的专家方法，从 SQL 注入到 shellcode、EDR 规避到 ADCS 滥用。技能按对话触发按需加载，未使用技能不占用上下文；可克隆到 Claude Skills 目录、通过 install.sh 安装，或把 SKILL.md 内容传给 Claude Code 的系统文件。定位是授权红队、漏洞赏金 triage、安全研究、CTF 训练和攻击面探索。",
+        "tech_stack": [
+          "Python",
+          "Claude Skills",
+          "SKILL.md",
+          "Claude Code",
+          "Git",
+          "MIT License"
+        ],
+        "quick_start": "克隆仓库到 Claude Skills 目录：git clone https://github.com/SnailSploit/claude-red ~/.claude/skills/claude-red；也可用 ./install.sh 交互安装，或 --target/--category 指定目标与分类。"
+      },
+      "board_source": "每日趋势",
+      "full_name": "SnailSploit/Claude-Red"
+    },
+    {
+      "rank": 10,
+      "owner": "fastrepl",
+      "name": "anarlog",
+      "url": "https://github.com/fastrepl/anarlog",
+      "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
+      "language": "Rust",
+      "stars": 11772,
+      "forks": 941,
+      "stars_today": 533,
+      "topics": [
+        "ai-notetaker",
+        "byok",
+        "gpui",
+        "local-first",
+        "mcp",
+        "meeting-notes",
+        "notetaking",
+        "open-source"
+      ],
+      "license_name": "MIT",
+      "homepage": "https://anarlog.so",
+      "readme_excerpt": "anarlog\n\n  The local-first, open-source AI notepad for meetings.\n\n     Website\n     •\n     Download\n     •\n     Docs\n     •\n     EU & GDPR\n     •\n     Security\n     •\n     Discord\n     •\n     r/anarlog\n     •\n     @anarlogapp\n\nanarlog is an open-source alternative to Granola. It takes notes in your meetings without sending a bot to join the call: it listens to your device audio, can transcribe on your machine, and keeps your notes in a local SQLite database.\n\nOn macOS 15 or later:\n\n```bash\nbrew install --cask anarlog\n```\n\nWindows and Linux builds (beta) and the macOS DMG are on [anarlog.so/download](https://anarlog.so/download). Every option is under [Install](#install).\n\n## Install\n\n| Platform                                     | How to install                                                                                                                       | Status |\n| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------ |\n| macOS 15 or later (Apple Silicon or Intel)   | `brew install --cask anarlog`, or the DMG from [anarlog.so/download](https://anarlog.so/download)                                     |        |\n| Linux: Debian, Ubuntu                        | Signed APT repository, [commands below](#apt-repository-debian-and-ubuntu)                                                           | Beta   |\n| Linux: AppImage, `.deb`, Arch Linux PKGBUILD | [anarlog.so/download](https://anarlog.so/download) and the [desktop installation guide](https://docs.anarlog.so/desktop-installation) | Beta   |\n| Windows x64                                  | Installer or Microsoft Store from [anarlog.so/download](https://anarlog.so/download)                                                 | Beta   |\n\nEvery release, with a SHA-256 checksum for each build, is on [GitHub Releases](https://github.com/fastrepl/anarlog/releases/latest).\n\nLive on-device transcription (Soniqo, Apple Speech) needs a supported Apple Silicon Mac. Built-in Whisper models also transcribe on your device on Apple Silicon, Windows, and Linux (on x86-64, a CPU with AVX2, FMA, F16C, and BMI2), in batches rather than live. On Intel Macs, use a local transcription server or a provider you choose.\n\n### APT repository (Debian and Ubuntu)\n\n```bash\nsudo install -d -m 0755 /etc/apt/keyrings\ncurl -fsSL https://anarlog.so/apt/anarlog-archive-keyring.asc \\\n  | sudo tee /etc/apt/keyrings/anarlog.asc > /dev/null\nsudo chmod a+r /etc/apt/keyrings/anarlog.asc\n\nsudo tee /etc/apt/sources.list.d/anarlog.sources > /dev/null",
+      "is_new": false,
+      "interest_hits": [
+        "ai",
+        "mcp"
+      ],
+      "score": 27.13,
+      "summary": {
+        "one_liner": "面向会议的本地优先 AI 笔记本，免 Bot 加入会议，设备端听音与转写，笔记存本地 SQLite，支持 BYOK。",
+        "highlights": [
+          "不向会议通话加入 Bot，直接监听本机设备音频来记录会议。",
+          "支持设备端转写：Apple Silicon 上可用 Soniqo/Apple Speech 实时转写，也可内置 Whisper 模型批量转写。",
+          "笔记与数据保存在本地 SQLite 数据库，强调 local-first 与隐私。",
+          "支持 BYOK，可使用用户自选的转写或模型提供方。"
+        ],
+        "why_watch": "适合希望本地记录会议、避免 Bot 进入通话的开发者与隐私敏感用户；建议重点看本地转写条件（Apple Silicon、Whisper 批量与 CPU 指令要求）、BYOK 配置及各平台 Beta 适配。",
+        "category": "AI 笔记",
+        "risk_note": "Linux 与 Windows 仍为 Beta；实时设备端转写依赖支持的 Apple Silicon Mac，Intel Mac 或部分平台需本地服务器或自选提供方，可能涉及额外配置与成本。",
+        "source": "llm",
+        "detailed_intro": "anarlog 是开源的 Granola 替代品：会议时不向通话加入机器人，而是监听本机设备音频，可在本地转写，并把笔记保存在本地 SQLite 数据库中。它面向重视隐私的会议记录与笔记用户，提供桌面应用形态；macOS 15+ 支持 Homebrew 与 DMG，Linux 与 Windows 仍为 Beta。核心差异是本地优先、无 Bot 参与，并可自带模型或 API 密钥（BYOK）。",
+        "tech_stack": [
+          "Rust",
+          "GPUI",
+          "SQLite",
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "quick_start": "macOS 15 或更高可执行 `brew install --cask anarlog`，或从 anarlog.so/download 获取 DMG；Linux 与 Windows 提供 Beta 安装包或 APT 源，具体命令见 README 安装章节。"
+      },
+      "board_source": "每日趋势",
+      "full_name": "fastrepl/anarlog"
+    },
+    {
+      "rank": 11,
+      "owner": "immich-app",
+      "name": "immich",
+      "url": "https://github.com/immich-app/immich",
+      "description": "High performance self-hosted photo and video management solution.",
+      "language": "TypeScript",
+      "stars": 122966,
+      "forks": 7980,
+      "stars_today": 682,
+      "topics": [
+        "backup-tool",
+        "flutter",
+        "google-photos",
+        "google-photos-alternative",
+        "javascript",
+        "mobile-app",
+        "nestjs",
+        "nodejs"
+      ],
+      "license_name": "AGPL-3.0",
+      "homepage": "https://immich.app",
+      "readme_excerpt": "High performance self-hosted photo and video management solution\n\n   Català\n   Español\n   Français\n   Italiano\n   日本語\n   한국어\n   Deutsch\n   Nederlands\n   Türkçe\n   简体中文\n   正體中文\n   Українська\n   Русский\n   Български\n   Polski\n   Português Brasileiro\n   Svenska\n   العربية\n   Tiếng Việt\n   ภาษาไทย\n   മലയാളം\n\n> [!WARNING]\n> ⚠️ Always follow [3-2-1](https://www.backblaze.com/blog/the-3-2-1-backup-strategy/) backup plan for your precious photos and videos!\n>\n\n> [!NOTE]\n> You can find the main documentation, including installation guides, at https://immich.app/.\n\n## Links\n\n- [Documentation](https://docs.immich.app/)\n- [About](https://docs.immich.app/overview/introduction)\n- [Installation](https://docs.immich.app/install/requirements)\n- [Roadmap](https://immich.app/roadmap)\n- [Demo](#demo)\n- [Features](#features)\n- [Translations](https://docs.immich.app/developer/translations)\n- [Contributing](https://docs.immich.app/overview/support-the-project)\n\n## Demo\n\nAccess the demo [here](https://demo.immich.app). For the mobile app, you can use `https://demo.immich.app` for the `Server Endpoint URL`.\n\n### Login credentials\n\n| Email           | Password |\n| --------------- | -------- |\n| demo@immich.app | demo     |\n\n## Features\n\n| Features                                     | Mobile | Web |\n| :------------------------------------------- | ------ | --- |\n| Upload and view videos and photos            | Yes    | Yes |\n| Auto backup when the app is opened           | Yes    | N/A |\n| Prevent duplication of assets                | Yes    | Yes |\n| Selective album(s) for backup                | Yes    | N/A |\n| Download photos and videos to local device   | Yes    | Yes |\n| Multi-user support                           | Yes    | Yes |\n| Album and Shared albums                      | Yes    | Yes |\n| Scrubbable/draggable scrollbar               | Yes    | Yes |\n| Support raw formats                          | Yes    | Yes |\n| Metadata view (EXIF, map)                    | Yes    | Yes |\n| Search by metadata, objects, faces, and CLIP | Yes    | Yes |\n| Administrative functions (user management)   | No     | Yes |\n| Background backup                            | Yes    | N/A |\n| Virtual scroll                               | Yes    | Yes |\n| OAuth support                                | Yes    | Yes |\n| API Keys                                     | N/A    | Yes |\n| LivePhoto/MotionPhoto backup and playback    | Yes    | Yes |\n| Support 360 degree image display             | No     | Yes |\n| User-defined storage structure               | Yes    | Yes |\n| Public Sharing                               | Yes    | Yes |\n| Archive and Favorites                        | Yes    | Yes |\n| Global Map                                   | Yes    | Yes |\n| Partner Sharing                              | Yes    | Yes |\n| Facial recognition and clustering            | Yes    | Yes |\n| Memories (x years ago)                       | Yes    | Yes |\n| Offline support                              | Yes    | No  |\n| Read-only gallery                            | Yes    | Yes |\n| Stacked Photos                               | Yes    | Yes |\n| Tags                                         | No     | Yes |\n| Folder View                                  | Yes    | Yes |\n\n## Translations\n\nRead more about translations [here](https://docs.immich.app/developer/translations).\n\n## Repository activity\n\n## Contributors",
+      "is_new": false,
+      "interest_hits": [],
+      "score": 16.73,
+      "summary": {
+        "one_liner": "自托管照片视频管理服务，替代 Google Photos，支持多用户、相册、面部识别与搜索，提供 Web 与移动端客户端。",
+        "highlights": [
+          "移动端支持自动备份、后台备份、选择性相册备份、去重及 LivePhoto/MotionPhoto 备份与播放。",
+          "Web 与移动端均支持上传查看、相册/共享相册、收藏与归档、虚拟滚动、原始格式及 EXIF/地图元数据。",
+          "搜索可结合元数据、对象、面部和 CLIP；另有面部识别与聚类、回忆、360 度图像展示、全局地图等功能。",
+          "支持多用户、用户自定义存储结构、API Keys、OAuth、公开与合作伙伴分享，以及 Web 端管理员用户管理。"
+        ],
+        "why_watch": "适合需要自托管照片视频管理、希望替代 Google Photos 并关注多用户与移动端自动备份的开发者/家庭用户。建议重点看安装要求、架构/部署文档，以及移动端备份与去重、面部/搜索能力的实际表现。",
+        "category": "自托管相册",
+        "risk_note": "需自行基础设施与备份，README 强调遵循 3-2-1 备份策略；功能与平台支持存在差异，部署维护复杂度较高。",
+        "source": "llm",
+        "detailed_intro": "Immich 是一款高性能自托管照片和视频管理方案，面向希望本地保存并管理个人媒体的用户与家庭。它提供 Web 管理界面和移动端 App，支持上传、查看、备份、相册、分享、标签、EXIF/地图、面部识别与聚类，以及基于元数据、对象、面部和 CLIP 的搜索；移动端支持自动/后台备份、选择性相册备份、去重、LivePhoto/MotionPhoto、离线与只读画廊等。核心是服务端存储与多用户协作，配合移动端自动同步，形成类似 Google Photos 的体验。",
+        "tech_stack": [
+          "TypeScript",
+          "Node.js",
+          "NestJS",
+          "Flutter",
+          "Web 应用",
+          "移动端 App"
+        ],
+        "quick_start": "README 未给出具体安装命令；可参考官方文档 https://docs.immich.app/ 及安装要求页面自行部署，并可通过 demo.immich.app 体验（账号 demo@immich.app / demo）。"
+      },
+      "board_source": "每日趋势",
+      "full_name": "immich-app/immich"
+    },
+    {
+      "rank": 12,
+      "owner": "openhackai",
+      "name": "OpenHack",
+      "url": "https://github.com/openhackai/OpenHack",
+      "description": "The #1 Open Source Pentest Harness",
+      "language": "TypeScript",
+      "stars": 2946,
+      "forks": 540,
+      "stars_today": 511,
+      "topics": [
+        "agents",
+        "ai",
+        "cybersecurity",
+        "hacking",
+        "llm",
+        "pentest",
+        "sast",
+        "security"
+      ],
+      "license_name": "AGPL-3.0",
+      "homepage": "https://openhack.com",
+      "readme_excerpt": "# OpenHack\n\nOpenHack is a local AI security scanner. It reviews source code, and it pentests running web apps you are authorized to test. Pick a project or a target, connect your AI provider, and review findings in a browser dashboard or your terminal.\n\nOpenHack does two things:\n\n- **Source scans** map your codebase, assign focused source reviews, challenge each candidate finding, and judge the evidence. A confirmed finding comes with a proof of concept to run yourself.\n- **Pentests** test a running web app from the outside in a Docker sandbox, have each finding reproduced by a separate agent, and write and run a proof of concept. See [Pentests](#pentests) and the [benchmarks](https://openhack.com/benchmarks).\n\nScan history, findings, notes, and configuration stay in your local workspace. No account is needed. The selected AI provider processes the source excerpts or requests needed for each review.\n\n## Install\n\nOn macOS or Linux:\n\n```sh\ncurl -fsSL https://install.openhack.com | sh\n```\n\nThe installer currently selects **v2.1.1**. It detects your OS and processor, downloads the matching GitHub release archive, verifies its SHA-256 checksum, and installs `openhack` in `~/.local/bin`. License notices are preserved in `~/.local/bin/openhack-licenses`. It needs no sudo, does not modify shell profiles, and does not start the app automatically. If needed, add the directory to your current terminal's PATH:\n\n```sh\nexport PATH=\"$HOME/.local/bin:$PATH\"\nopenhack\n```\n\nTo select a version or installation directory:\n\n```sh\ncurl -fsSL https://install.openhack.com | sh -s -- --version 2.1.1 --install-dir \"$HOME/.local/bin\"\n```\n\n**Release status:** [v2.1.1 is available](https://github.com/openhackai/OpenHack/releases/tag/v2.1.1) for macOS and Linux. Both macOS builds are Developer ID signed and Apple notarized. Windows downloads are deferred until publisher signing is ready. Earlier releases use the previous harness and are not installed by this script.\n\nTo install manually, use the standalone downloads on [GitHub Releases](https://github.com/openhackai/OpenHack/releases). Choose the archive matching your operating system and processor:\n\n| Operating system | Processor | Archive suffix |\n| --- | --- | --- |\n| macOS | Apple Silicon | `darwin-arm64.tar.gz` |\n| macOS | Intel | `darwin-x64.tar.gz` |\n| Linux | ARM64 | `linux-arm64.tar.gz` |\n| Linux | x64 | `linux-x64.tar.gz` |\n\nThe standalone executable includes the Bun runtime, dashboard assets and the pentest engine. It requires no separate Bun, Node.js, Python, or package installation; pentests also need Docker (see [Pentests](#pentests)). Linux archives target glibc systems; Alpine/musl is not supported by these builds.\n\nExtract the archive, then run `openhack`. You can place the executable in a directory on your `PATH` to run it from any terminal. Archives also include licenses and a build manifest; a separate SHA-256 checksum file accompanies each download.\n\nAn AI provider is required to scan. API-key mode needs no additional provider software. To use a Codex or Claude Code subscription, install and sign in to that provider's official CLI.\n\n## Start your first scan\n\n```sh\nopenhack\n```\n\nOpenHack opens the dashboard at **http://127.0.0.1:6969**. The inline setup walks you through four steps:\n\n1. **Connect a provider.** Use an existing Codex or Claude Code login, save an API key (OpenAI, Anthropic, Morph, or a hosted service such as OpenRouter, Together AI, Fireworks AI, Groq, DeepSeek, Mistral AI, xAI or Cerebras), or add another OpenAI-compatible endpoint.\n2. **Choose a model.** Pick one the provider lists, or type a model ID.\n3. **Choose a project.** Browse with the native folder chooser or enter a directory path. On systems without a native chooser, use the built-in folder browser. You can skip this and scan later.\n4. **Start the scan.** Review the settings and follow the scan's progress.\n\nAfter setup, **Run scan** opens a page where you pick a project you scanned before or another folder, and the provider and model for that scan.\n\nThe dashboard runs in the background. Closing the browser leaves it running; running `openhack` again reopens it. Use `openhack --no-open` to start it without opening a browser, or `openhack --port 6970` to choose another port.\n\n## Providers\n\n| Provider | Authentication | Billing |\n| --- | --- | --- |\n| OpenAI API | OpenAI API key | Your API account |\n| Anthropic API | Anthropic API key | Your API account |\n| Morph | Morph API key | Your Morph account |\n|\n...(README truncated)",
+      "is_new": true,
+      "interest_hits": [
+        "ai",
+        "llm"
+      ],
+      "score": 31.04,
+      "summary": {
+        "one_liner": "一款本地 AI 安全扫描器，面向开发者与授权测试人员，通过源码审查与 Docker 沙箱外网渗透测试找出漏洞。",
+        "highlights": [
+          "源码扫描映射代码库、分配针对性审查、挑战候选发现并判断证据，确认发现附可自行运行的 PoC。",
+          "渗透测试在 Docker 沙箱中从外部测试运行中的 Web 应用，每个发现由独立 agent 复现并编写运行 PoC。",
+          "扫描历史、发现、备注与配置保存在本地工作区，无需账号；AI 提供商处理每次审查所需的源码片段或请求。"
+        ],
+        "why_watch": "适合关注开源 AI 安全扫描与授权渗透测试的开发者、安全团队；可重点看源码审查与 Docker 沙箱渗透测试的流程、PoC 生成及 benchmark 文档，并注意 Windows 发布与 musl 系统支持现状。",
+        "category": "AI 安全扫描",
+        "risk_note": "依赖 AI 提供商 API 或订阅并产生相关成本；渗透测试需 Docker，仅支持 macOS/Linux 且 Linux 构建面向 glibc，Windows 与 Alpine/musl 暂不支持。",
+        "source": "llm",
+        "detailed_intro": "OpenHack 是本地运行的 AI 安全工具，先审查源码并生成带 PoC 的确认发现，再对授权的运行中 Web 应用进行外部渗透测试：源码扫描会映射代码库、分配针对性审查、挑战候选发现并判断证据；渗透测试在 Docker 沙箱中从外部测试，每个发现由独立 agent 复现并编写运行 PoC。扫描历史、发现、备注与配置保存在本地工作区，无需账号；需接入 AI 提供商处理源码片段或请求，界面可在浏览器仪表盘或终端使用。",
+        "tech_stack": [
+          "TypeScript",
+          "Bun",
+          "Docker",
+          "AI 提供商 / OpenAI 兼容 API",
+          "浏览器仪表盘",
+          "终端 TUI"
+        ],
+        "quick_start": "macOS 或 Linux 可执行 curl -fsSL https://install.openhack.com | sh 安装；随后运行 openhack，打开 http://127.0.0.1:6969，按向导连接 AI 提供商、选择模型与项目并开始扫描。渗透测试还需要 Docker。"
+      },
+      "board_source": "每日趋势",
+      "full_name": "openhackai/OpenHack"
+    },
+    {
+      "rank": 13,
+      "owner": "ZigZagBoi1",
+      "name": "V14.00-v14.23-Research",
+      "url": "https://github.com/ZigZagBoi1/V14.00-v14.23-Research",
+      "description": "Open-source PS5 14.00 Kernal R/W V14.00-14.23 jailbreak research. Kernel R/W Is Complete. Clone it and build your own.",
+      "language": "Assembly",
+      "stars": 933,
+      "forks": 177,
+      "stars_today": 42,
+      "topics": [
+        "ps5",
+        "ps5-homebrew",
+        "ps5-jailbreak",
+        "ps5-tools"
+      ],
+      "license_name": "Other",
+      "homepage": "http://paypal.me/salwanstudios",
+      "readme_excerpt": "# PS5 Firmware 14.00 to 14.23 Jailbreak Research\n\n**Open, evidence-graded research toward a tethered PlayStation 5 jailbreak on firmware 14.00 to 14.23.**\n\nWebKit userland exploitation, kernel attack-surface analysis, and a reproducible probe-and-evidence workflow.\n\n[-supported-brightgreen)](#fat-ps5-support)\n\n---\n\n> [!TIP]\n> **New here? Start with the [proof-of-concept writeups in `POCs/`](POCs/) and the [retail 14.00 kernel R/W result](findings/RETAIL_14_00_KERNEL_RW_2026-12-18.md).** Older POCs describe earlier stages and retain their original evidence grades.\n\n## What is in this drop\n\nLegend: **[PROVEN]** demonstrated on a real console, **[ANALYSIS]** designed or decompiled but not yet run on hardware, **[REPORTED]** asserted in notes or external, **[CLOSED]** tested and ruled out.\n\n### Proven on retail hardware\n\n- **[PROVEN] Kernel read/write and ELF proof on retail 14.00.** The integrated `probe730` run reached `P730F hit=1024`, GPU physical write with matching flag readback (`P730G2 match=1`, `P730K verifyOk=1`), and compiled ELF execution (`P730JX CODEEXEC=1`, `VERDICT 79`). The **14.00 kernel R/W demonstration milestone is 100% complete**. See [the local evidence report](findings/RETAIL_14_00_KERNEL_RW_2026-12-18.md) and [integrated source](exploit/motosquid-14.00/).\n\n- **[PROVEN] Fat PS5 (CFI-1000) support.** Launch model consoles hit with two calibration fixes: `winner_anchor=43` (WebKit heap layout differs from slim) and `fdAlign` compensation for `firstDup=17`. Approximately 3 fires after a fresh reboot. See [Fat PS5 Support](#fat-ps5-support) below.\n\n- **[PROVEN] WebKit code execution on retail 14.00.** The chain fired six separate times in one 15 minute window with real `getpid` verdicts (PIDs 91, 92, 175, 79, 80, 157). See [`findings/state/STATUS.md`](findings/state/STATUS.md).\n- **[PROVEN] Forged-vtable RIP control on 14.00.** A six-part plant walks oracle to client to self to vtable and returns cleanly through an attacker-planted `CSSFontFaceSet` client vtable slot. 16 clean controlled returns banked, survival jumps from roughly 8% walk-only to roughly 50% with the plant.\n- **[PROVEN] In-process arbitrary read on 14.00** via the CSS style-read oracle, used to read live function pointers out of `.data.rel.ro` vtables.\n- **[PROVEN] Real syscalls executing from the ROP chain on 14.00:** `shm_open(SHM_ANON)`, `mmap(RW)`, `mmap(PROT_RWX)`, `socket(AF_INET, SOCK_DGRAM)`, `sendto` (confirmed by actual UDP exfil data), `nanosleep`, and a PS5 notification request, all driven from the chain.\n- **[PROVEN] KRECON on retail 14.10.** Read-only recon through the ROP pivot read the kernel build string straight out of kernel memory: `r230171/releases/14.10 Sep 28 2026 02:18:33`, with zero kernel R/W used. See [`findings/state/KRECON-14.10-RESULTS.md`](findings/state/KRECON-14.10-RESULTS.md).\n- **[PROVEN] Worker-thread hijack for concurrency on 14.00** without `thr_new`: pre-sandbox Worker threads are located and their saved return address is redirected to run a ROP chain on `postMessage`.\n- **[PROVEN] Deterministic ~4 KB heap reclaim at a known address** on the 14.00 bench, giving an in-bounds fake `CSSFontFaceSet`.\n- **[PROVEN] FontFace UAF foothold:** a 192-byte `ArrayBuffer` reclaims the freed `CSSFontFace`; the engine writes two live heap pointers at `+0x58` and `+0x68` that script reads back. 100% reclaim on a known-good 14.10 board across 10 boots.\n\n### The exploit chain, shipped as runnable code\n\n- The complete WebKit to userland chain lives in [`exploit/`](exploit/) and [`document/en/ps5/`](document/en/ps5/): the FontFace UAF and userland arbitrary read/write in `arw.js`, native-call dispatch in `call.js`, the ROP builder in `rop.js`, the staging allocator in `arena.js`, recon and probes in `boot.js`, and the kernel exploit + ELF loader in `payload.probe730.js`.\n- **Per-firmware WebKit gadget offsets, already calibrated** for 13.60, 14.00, and 14.10, with matching heap-geometry calibration files. The loader auto-selects by firmware. Adding a new firmware is one offsets file plus one calibration file.\n\n### The kernel bug arsenal\n\n- **[ANALYSIS] IPMI H5 double-free (lead target):** a disconnect versus connect race over syscall 622 frees a `ConnectRequest` while the connecting thread still holds a raw pointer to it. Full struct layout, zones, and a reclaim plan are in [`findings/kernel/ipmi_h5_exploitation_plan.md`](findings/kernel/ipmi_h5_exploitation_plan.md).\n- **[ANALYSIS] AIO P9-2 race:** `aio_submit_cmd`\n...(README truncated)",
+      "is_new": true,
+      "interest_hits": [],
+      "score": 18.17,
+      "summary": {
+        "one_liner": "面向 PS5 14.00–14.23 的开源越狱研究仓库，提供 WebKit 漏洞到内核读写的证据化 PoC，供研究者复现与自行构建。",
+        "highlights": [
+          "README 称 retail 14.00 已完成内核读写演示，probe730 报告命中 1024、GPU 物理写回读回匹配及 ELF 执行验证。",
+          "提供从 FontFace UAF、用户态读写、ROP 构建、阶段分配到内核 exploit 与 ELF 加载器的完整可运行链路。",
+          "WebKit gadget 偏移已为 13.60、14.00、14.10 校准，加载器可按固件自动选择，新增固件需补偏移与校准文件。",
+          "另列 IPMI H5 双释放、AIO P9-2 竞争等内核漏洞分析与回收计划，其中部分为分析阶段。"
+        ],
+        "why_watch": "适合 PS5 固件、浏览器漏洞、内核利用与逆向研究的开发者；建议重点看 findings/ 的证据等级、exploit/ 链路实现，以及各固件偏移与校准文件的差异。",
+        "category": "安全研究",
+        "risk_note": "涉及控制台越狱与内核利用，可能违反设备条款或法律，且依赖特定固件/硬件与构建环境；README 显示部分漏洞仍为分析阶段。",
+        "source": "llm",
+        "detailed_intro": "该仓库聚焦 PS5 固件 14.00–14.23 的越狱研究，核心是 WebKit 用户态漏洞利用、内核攻击面分析，以及可复现的探针与证据流程。README 称 14.00 已实现内核读写、ELF 执行和真实系统调用，并展示 Fat 型号支持、KRECON 等结果；完整链路以 exploit/ 与 document/en/ps5/ 中的 JS/加载器等可运行代码形式提供，按固件自动选择已校准的 gadget 与堆几何参数。运行形态偏研究/工具链而非普通消费级应用，需自行构建并在目标环境测试。",
+        "tech_stack": [
+          "Assembly",
+          "JavaScript",
+          "WebKit 漏洞利用",
+          "ROP / 内核漏洞研究",
+          "PlayStation 5 固件 14.00–14.23",
+          "Git 仓库与证据文档"
+        ],
+        "quick_start": "README 建议先阅读 POCs/ 中的 PoC 写作与 retail 14.00 内核读写证据报告，再查看 exploit/ 与 document/en/ps5/ 中的链路代码；具体构建与运行命令在节选中未给出。"
+      },
+      "board_source": "每日趋势",
+      "full_name": "ZigZagBoi1/V14.00-v14.23-Research"
+    },
+    {
+      "rank": 14,
+      "owner": "debpalash",
+      "name": "VoiceStudio",
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
+      "language": "Python",
+      "stars": 131497,
+      "forks": 14814,
+      "stars_today": 659,
+      "topics": [
+        "ai",
+        "audiobook",
+        "cuda",
+        "dubbing",
+        "elevenlabs-alternative",
+        "huggingface",
+        "local-first",
+        "mlx"
+      ],
+      "license_name": "AGPL-3.0",
+      "homepage": "https://voicestudio.sh",
+      "readme_excerpt": "VoiceStudio\n\n   AI voice studio. On your device.\n   Clone, design, dub, dictate, transcribe and narrate in 646 languages.\n   Runs on your laptop, desktop, servers, phone, tablets and more\n\n     Website  ·\n     Download  ·\n     Get started  ·\n     Docs  ·\n     VoiceStudio Pro  ·\n     VoiceStudio Cloud\n\n     🇬🇧 English  ·  🇨🇳 简体中文  ·  🇯🇵 日本語  ·  🇰🇷 한국어  ·  🇷🇺 Русский  ·  🇸🇦 العربية  ·  🇩🇪 Deutsch  ·  🇪🇸 Español  ·  🇫🇷 Français  ·  🇮🇳 हिन्दी\n     🇮🇩 Bahasa Indonesia  ·  🇮🇹 Italiano  ·  🇳🇱 Nederlands  ·  🇵🇱 Polski  ·  🇵🇹 Português  ·  🇹🇭 ไทย  ·  🇹🇷 Türkçe  ·  🇹🇼 繁體中文  ·  🇺🇦 Українська  ·  🇻🇳 Tiếng Việt\n\n     Strategic sponsors\n\n      ·    Special sponsor\n\n   Demo workspace · Default dark theme ·  Watch the HD tour\n\n## What you can do\n\nCreate local instrumental tracks or songs with [ACE Music](https://acemusic.ai)\nin **Music → Make Music**. See the [setup and model terms](docs/engines/ace-music-flash.md).\n\n        Voice cloning\n      Turn a clean reference recording into speech in a familiar voice.\n\n        Video dubbing\n      Translate and dub videos with speech timed to the original.\n\n        Voice design\n      Describe a voice in words and generate it.\n\n        Local models\n      Choose your engines and download only the models you need.\n\n  More screenshots\n\n          Workspace overview\n          Model packs\n\n- **Dictate & transcribe** — A floating dictation widget and local transcription\n- **Narrate & batch** — Stories, audiobooks and queued jobs\n- **Connect & automate** — Local API, MCP, reusable recipes and watch folders\n\nStart with **VoiceStudio** (default, powered by k2-fsa/OmniVoice), or pick from dozens of other engines in the Model Manager. See the [features & engine catalog](docs/feature-catalog.md).\n\n## Pro and Cloud\n\nEverything above is free, runs on your own hardware and needs no account. Pro and Cloud are optional.\n\n             VoiceStudio Pro\n      For paid client work across more than one machine.\n\n         A Commercial License for VoiceStudio's code in your client work, emailed to you\n         One user on up to 3 devices at once\n         Send jobs to your other GPUs while your projects stay local\n         New features and fixes first\n\n       Closed-source build, account required, 7-day full refund. The AGPL-3.0 app stays free, including commercial use under its terms. Neither licence covers model weights: the default OmniVoice weights are non-commercial (CC-BY-NC), so check each model's licence in the Model Manager before client work.\n        See Pro plans →\n\n             VoiceStudio Cloud\n      A hosted voice and dubbing API, coming soon. No GPU needed.\n\n         Speech, voice design and voice cloning with consent\n         Dubbing, transcription and audiobooks\n         Usage and credits by day or project\n         Long jobs that run on their own\n\n       Not available yet: join early access for free usage credits. The desktop app stays free and local.\n        Join Cloud early access →\n\n## Platforms\n\nExperimental [Windows ROCm setup](docs/install/windows-rocm.md) supports selected RDNA 2 RX 6000 GPUs with targets `gfx1030`, `gfx1031` or `gfx1032`; RX 6500 XT (`gfx1034`) is excluded. GPU transcription uses a CTranslate2 build with native\n`gfx1031` kernels that this repository builds from upstream source and pins by\nhash, and setup checks actual GPU kernel execution. RX 6700 XT tests also cover native Torch speech generation and\nPyTorch Whisper. ROCm 10 faster-whisper uses a separate inference process to\npreserve safe CPU selection and fallback. Other cards and workloads retain the qualification limits in the guide.\nPerformance presets validate changed engine selections in an offline child\nprocess before saving them, preserving fallback when an installed runtime fails.\n\nChoose your system, then expand an installation method.\n\nNative GGUF engines additionally support engine-specific Vulkan acceleration on AMD, Intel and NVIDIA GPUs ([OmniVoice](docs/engines/omnivoice-gguf.md#vulkan-acceleration), [CosyVoice](docs/engines/cosyvoice-gguf.md)). OmniVoice GGUF selects its GPU and model size automatically on Windows and Linux. Vulkan discovery retries a stalled hidden probe with a native summary; Windows and Linux desktop builds fail rather than silently ship without their Vulkan module.\n\n    macOS  · Homebrew · DMG · installer\n\n**Stable · Apple Silicon** macOS 13.3+ · Apple Silicon: local engines with Metal (MPS).\n\n```sh\nbrew tap debpalash/tap\nbrew trust --cask debpalash/tap/voicestudio\nbrew install --cask debp\n...(README truncated)",
+      "is_new": true,
+      "interest_hits": [
+        "ai",
+        "python"
+      ],
+      "score": 29.64,
+      "summary": {
+        "one_liner": "一款完全本地运行的开源 AI 语音工作室，支持克隆、设计、配音、转写与有声书创作，覆盖 646 种语言。",
+        "highlights": [
+          "用干净的参考录音克隆出熟悉声音，并生成该人物的语音。",
+          "描述声音即可生成语音，并将视频翻译配音、使语音与原视频时间对齐。",
+          "内置浮动语音输入和本地转写，可处理故事、有声书及排队批量任务。",
+          "提供本地 API、MCP、可复用配方和监控文件夹，便于连接与自动化。"
+        ],
+        "why_watch": "适合希望在本地运行语音克隆/配音/转写、减少云端依赖的开发者与创作者。建议重点看 Model Manager 的模型与许可证说明、引擎兼容性与安装文档，并核对默认 OmniVoice 权重的非商业限制。",
+        "category": "AI 语音工具",
+        "risk_note": "默认 OmniVoice 模型权重为 CC-BY-NC 非商业许可，客户项目前须逐个检查模型许可；Pro 需账号且为闭源构建，Cloud 尚未可用。",
+        "source": "llm",
+        "detailed_intro": "VoiceStudio 是一个面向个人与创作者的桌面/本地 AI 语音工作室，把语音克隆、语音设计、视频配音、语音输入、转写和有声书/故事旁白整合到一个工作区里。它默认使用 k2-fsa/OmniVoice 引擎，也可在 Model Manager 选择并下载多种本地模型，按需运行。用户可在笔记本、台式机、服务器、手机、平板等设备上使用；提供本地 API、MCP、可复用配方和监控文件夹等自动化能力。Pro 与 Cloud 是可选的商业/托管扩展，核心本地应用免费且无需账号。",
+        "tech_stack": [
+          "Python",
+          "PyTorch",
+          "Hugging Face",
+          "CUDA",
+          "MLX",
+          "GGUF"
+        ],
+        "quick_start": "README 提供网站、下载、入门文档与安装方式；macOS 可通过 Homebrew 安装：brew tap debpalash/tap、brew trust --cask debpalash/tap/voicestudio、brew install --cask debpalash/tap/voicestudio（具体命令在 README 截断处，需以官方文档为准）。"
+      },
+      "board_source": "每日趋势",
+      "full_name": "debpalash/VoiceStudio"
+    },
+    {
+      "rank": 1,
+      "owner": "BitterSecurity",
+      "name": "Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "description": "Autonomous Hacking Agent for Red Team",
+      "language": "Python",
+      "stars": 21117,
+      "forks": 3552,
+      "stars_today": 9491,
+      "topics": [
+        "agent",
+        "ai",
+        "ai-penetration-testing",
+        "autonomous-exploit-testing",
+        "cybersecurity",
+        "generative-ai",
+        "hacking",
+        "langchain"
+      ],
+      "license_name": "Apache-2.0",
+      "homepage": "https://decepticon.red",
+      "readme_excerpt": "Decepticon — Autonomous Red Team Agent\n\n> **What you can install:** The [latest final OSS release](https://github.com/BitterSecurity/Decepticon/releases/latest) provides the terminal CLI and its Docker Compose stack. The Rust runtime is an opt-in source preview. The desktop app is not released, and there is no mobile app. Neither is part of the current OSS installer.\n\n  \"Another AI hacker? Let us guess — it runs nmap and writes a report.\"\n\n    Open-source CLI demo\n\n---\n\n## Roadmap\n\nProduct priority, in order. A later item does not ship ahead of an earlier one. Status is the public source state, not a release date.\n\n1. **Port Decepticon to Rust.** In progress. The installable release is still the Python CLI and Compose stack. The Rust runtime is an opt-in source preview.\n2. **Migrate the agent runtime to Quantum Agent.** The same cutover as the Rust port, not a second rewrite. Tracked as the [v3.0.0 parity gate](https://github.com/BitterSecurity/Decepticon/issues/1254). Default Compose still uses Python LangGraph.\n3. **Release the desktop app.** The Tauri work shell in `clients/desktop` attaches to the Rust `work_server`. It is not in the installer. The current OSS runtime does not yet answer intake turns or authorize a run from that shell.\n4. **Release the mobile app.** Not started in the public tree. There is no `clients/mobile` directory and no mobile repository.\n5. **Integrate Decepticon and AutoBot.** A non-human, AI-native security system. The mechanism is continuous offensive and defensive interaction, not a one-shot report. [AutoBot](https://github.com/BitterSecurity/AutoBot) is a separate pre-release project. The Rust Quantum server does not yet register `autobot` ([#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)).\n\nThe interactive preview below is a site preview. It is not the OSS installer, and it is not a release ahead of the desktop app.\n\n**[Open the site preview](https://decepticon.red/#workspace-preview)**\n\n### Site preview\n\n---\n\n## Install\n\nThese commands install the current OSS release. The launcher starts the\nservices on your machine with Docker Compose and opens the terminal CLI.\n\n**Prerequisites**: [Docker](https://docs.docker.com/get-docker/) and Docker Compose v2.\nSupported on macOS (Apple Silicon + Intel), Linux (amd64 + arm64), and Windows (amd64 + arm64) — native via PowerShell or via WSL2 (Ubuntu / Kali).\n\n**macOS / Linux / WSL2**\n```bash\ncurl -fsSL https://decepticon.red/install | bash\ndecepticon onboard   # Interactive setup wizard (provider, API key, model profile)\ndecepticon           # Start the core stack and drop into the terminal CLI\n```\n\nThe default start brings up the local core services (LiteLLM, PostgreSQL,\nNeo4j, Skillogy, LangGraph, and sandbox) and launches the terminal CLI.\nSpecialist workloads (BloodHound CE, Sliver C2, REA/Ghidra) start on demand.\n\n**Windows (PowerShell, native)**\n```powershell\nirm https://decepticon.red/install.ps1 | iex\ndecepticon onboard\ndecepticon\n```\n\n→ **[Quick start](docs/getting-started.md)** · **[Full setup walkthrough](docs/setup-guide.md)**\n\n### Inside the interactive CLI\n\nType `/` to browse commands, select with Up/Down, then press Enter. Tab completes\nthe selected command; aliases also appear in help and autocomplete.\n\n| Command | Use |\n|---------|-----|\n| `/help`, `/shortcuts` | Discover commands or keyboard shortcuts |\n| `/model`, `/status` | Choose a configured model or inspect session connections |\n| `/plan` | Enter optional Plan mode, then send your planning message |\n| `/mode red`, `/mode blue` | Return to Red or select Blue investigation |\n| `/new` | Start a fresh conversation in the same engagement and mode when idle |\n| `/sessions`, `/resume` | Browse saved conversations or continue paused work |\n| `/version` (`/about`), `/pwd` (`/cwd`) | Check the running version and workspace paths |\n| `/quit`, `/exit` | Leave the chat; services and server work keep running |\n\nEnter sends; Shift+Enter, Alt+Enter or Ctrl+J adds a line. Up/Down recalls input\nhistory at the first/last input row; Ctrl+R searches it. Esc closes focused UI\nfirst, then pauses active work; `/resume` continues it. Ctrl+A moves to the start\nof the current line. Use `/queue` to review waiting messages before `/new`.\n\n`/new` preserves saved conversations and terminal scrollback; it does not create\nanother engagement or change target authorization. `/plan` and `/new` take no\narguments.\n\nThe new shortcuts and slash conveniences above describe current `main`, includ\n...(README truncated)",
+      "is_new": false,
+      "interest_hits": [
+        "ai",
+        "agent",
+        "python"
+      ],
+      "score": 51.0,
+      "summary": {
+        "one_liner": "面向红队的开源自主渗透测试 CLI 代理，基于 Docker Compose 启动本地服务，辅助 AI 完成攻击与调查流程。",
+        "highlights": [
+          "终端 CLI 交互式工作流：输入 / 浏览命令、Tab 补全、/plan 规划、/mode red 或 blue 切换红队或蓝队调查。",
+          "本地 Docker Compose 核心栈：默认启动 LiteLLM、PostgreSQL、Neo4j、Skillogy、LangGraph 与沙箱，专项负载按需启动。",
+          "多平台安装：macOS、Linux、Windows 原生或 WSL2 均支持，安装脚本拉取服务并进入 CLI；Rust 端为可选源码预览。"
+        ],
+        "why_watch": "适合关注 AI 渗透测试与红队自动化的安全研究者、开发者；建议重点看 docs/getting-started.md 与 setup-guide.md，并核对当前版本的授权边界、模型成本与专项工具支持。",
+        "category": "AI 安全代理",
+        "risk_note": "依赖商业模型 API 可能产生成本；当前 OSS 版为 Python CLI 与 Compose 栈，Rust、桌面与移动端能力尚未完整发布，使用前须遵守授权与法律约束。",
+        "source": "llm",
+        "detailed_intro": "Decepticon 是一个自主红队代理，面向安全研究与红队人员，用于辅助渗透测试与目标调查。当前可安装的 OSS 版本是终端 CLI，配合 Docker Compose 在本地启动核心服务（LiteLLM、PostgreSQL、Neo4j、Skillogy、LangGraph 和沙箱），专项工具如 BloodHound CE、Sliver C2、REA/Ghidra 按需启动。用户通过交互式 CLI 配置模型与 API 密钥、选择模型并发起任务；README 称其可自主执行攻击性测试，但具体能力与边界以实际版本与授权环境为准。Rust 运行时仅为源码预览，桌面与移动端尚未随 OSS 安装器发布。",
+        "tech_stack": [
+          "Python",
+          "LangGraph",
+          "Docker Compose",
+          "PostgreSQL",
+          "Neo4j",
+          "LiteLLM"
+        ],
+        "quick_start": "安装 Docker 与 Docker Compose v2；在 macOS/Linux/WSL2 执行 curl -fsSL https://decepticon.red/install | bash，再运行 decepticon onboard 交互配置提供商、API 密钥与模型配置，最后运行 decepticon 启动核心栈并进入终端 CLI。"
+      },
+      "board_source": "每周趋势",
+      "full_name": "BitterSecurity/Decepticon"
+    },
+    {
+      "rank": 2,
+      "owner": "openai",
+      "name": "plugins",
+      "url": "https://github.com/openai/plugins",
+      "description": "OpenAI Plugins",
+      "language": "JavaScript",
+      "stars": 12440,
+      "forks": 1459,
+      "stars_today": 3746,
+      "topics": [],
+      "license_name": "",
+      "homepage": "",
+      "readme_excerpt": "# Plugins\n\nThis repository contains a curated collection of Codex plugin examples.\n\nEach plugin lives under `plugins/ /` with a required\n`.codex-plugin/plugin.json` manifest and optional companion surfaces such as\n`skills/`, `.app.json`, `.mcp.json`, plugin-level `agents/`, `commands/`,\n`hooks.json`, `assets/`, and other supporting files.\n\nThe default marketplace lives at `.agents/plugins/marketplace.json` and points\nat the standard `plugins/` directory. API key login users have a separate\nmarketplace at `.agents/plugins/api_marketplace.json`.\n\nHighlighted richer examples in this repo include:\n\n- `plugins/figma` for `use_figma`, Code to Canvas, Code Connect, and design system rules\n- `plugins/notion` for planning, research, meetings, and knowledge capture\n- `plugins/build-ios-apps` for SwiftUI implementation, refactors, performance, and debugging\n- `plugins/build-macos-apps` for macOS SwiftUI/AppKit workflows, build/run/debug loops, and packaging guidance\n- `plugins/build-web-apps` for deployment, UI, payments, and database workflows\n- `plugins/expo` for Expo and React Native apps, SDK upgrades, EAS workflows, and Codex Run actions\n- `plugins/netlify`, `plugins/remotion`, and `plugins/google-slides` for additional public skill- and MCP-backed plugin bundles",
+      "is_new": false,
+      "interest_hits": [],
+      "score": 35.0,
+      "summary": {
+        "one_liner": "OpenAI 维护的 Codex 插件示例集，提供 Figma、Notion、移动端与 Web 构建等可安装插件模板，帮助开发者快速搭建技能与 MCP 能力。",
+        "highlights": [
+          "plugins/figma 示例覆盖 use_figma、Code to Canvas、Code Connect 与设计系统规则。",
+          "plugins/notion 示例覆盖规划、研究、会议与知识捕获。",
+          "plugins/build-ios-apps 与 build-macos-apps 提供 SwiftUI/AppKit 实现、重构、性能调试与打包流程。",
+          "plugins/build-web-apps 涵盖部署、UI、支付与数据库工作流；plugins/expo 涉及 Expo/React Native、SDK 升级与 EAS 流程。"
+        ],
+        "why_watch": "适合使用 Codex 并想了解插件清单、技能与 MCP 集成的开发者；可重点阅读各插件的 manifest、skills 与 MCP 配置，并对比示例工作流。",
+        "category": "AI 插件示例",
+        "risk_note": "仓库为示例集合，未标注许可证；部分插件可能依赖外部服务或账号，且具体功能以各插件文档为准。",
+        "source": "llm",
+        "detailed_intro": "这是一个收录 Codex 插件示例的精选仓库，每个插件位于 plugins/ 下，需带 .codex-plugin/plugin.json 清单，可附带 skills、.app.json、.mcp.json、agents、commands、hooks.json、assets 等文件。默认市场在 .agents/plugins/marketplace.json 并指向 plugins/，API 密钥登录用户另有 api_marketplace.json。示例覆盖 Figma 设计、Notion 知识与会议、iOS/macOS SwiftUI 开发、Web 部署与支付、Expo/React Native 等，适合作为插件结构与工作流的参考。",
+        "tech_stack": [
+          "JavaScript",
+          "Codex",
+          "MCP",
+          "Skills",
+          "SwiftUI",
+          "Expo"
+        ],
+        "quick_start": ""
+      },
+      "board_source": "每周趋势",
+      "full_name": "openai/plugins"
+    },
+    {
+      "rank": 3,
+      "owner": "shanraisshan",
+      "name": "claude-code-best-practice",
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "description": "from vibe coding to agentic engineering - practice makes claude perfect",
+      "language": "HTML",
+      "stars": 74442,
+      "forks": 7212,
+      "stars_today": 4495,
+      "topics": [
+        "agentic-ai",
+        "agentic-coding",
+        "agentic-engineering",
+        "agentic-workflow",
+        "ai",
+        "ai-agents",
+        "anthropic",
+        "best-practices"
+      ],
+      "license_name": "MIT",
+      "homepage": "https://linkedin.com/in/shanraisshan",
+      "readme_excerpt": "# claude-code-best-practice\nfrom vibe coding to agentic engineering - practice makes claude perfect\n\n  = Agents ·   = Commands ·   = Skills\n\n  Boris Cherny on X ( tweet 1  ·  tweet 2  ·  tweet 3 )\n\n> [!TIP]\n> Visit the [**How to Use**](#how-to-use) section to take full advantage of this repo.\n\n## 🧠 CONCEPTS\n\n| Feature | Location | Description |\n|---------|----------|-------------|\n|   [**Subagents**](https://code.claude.com/docs/en/sub-agents) | `.claude/agents/ .md` |   |\n|   [**Commands**](https://code.claude.com/docs/en/commands) | `.claude/commands/ .md` |   |\n|   [**Skills**](https://code.claude.com/docs/en/skills) | `.claude/skills/ /SKILL.md` |   [Official Skills](https://github.com/anthropics/skills/tree/main/skills) · [Skills for Mono-repos](reports/claude-skills-for-larger-mono-repos.md) |\n| [**Workflows**](https://code.claude.com/docs/en/common-workflows) | [`.claude/commands/weather-orchestrator.md`](.claude/commands/weather-orchestrator.md) |  |\n| [**Hooks**](https://code.claude.com/docs/en/hooks) | `.claude/hooks/` |   [Guide](https://code.claude.com/docs/en/hooks-guide) |\n| [**MCP Servers**](https://code.claude.com/docs/en/mcp) | `.claude/settings.json`, `.mcp.json` |   |\n| [**Plugins**](https://code.claude.com/docs/en/plugins/overview) | distributable packages | [Marketplaces](https://code.claude.com/docs/en/plugins/anthropic-marketplaces) · [Create Marketplaces](https://code.claude.com/docs/en/plugins/create-marketplace) · [Mods](https://code.claude.com/docs/en/plugins/mods/overview) |\n| [**Settings**](https://code.claude.com/docs/en/settings) | `.claude/settings.json` |   [Permissions](https://code.claude.com/docs/en/permissions) · [Model Config](https://code.claude.com/docs/en/model-config) · [Output Styles](https://code.claude.com/docs/en/output-styles) · [Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Keybindings](https://code.claude.com/docs/en/keybindings) · [Auto Mode Config](https://code.claude.com/docs/en/auto-mode-config) |\n| [**Status Line**](https://code.claude.com/docs/en/statusline) | `.claude/settings.json` |   |\n| [**Memory**](https://code.claude.com/docs/en/memory) | `CLAUDE.md`, `AGENTS.md`, `.claude/rules/`, `~/.claude/rules/`, `~/.claude/projects/ /memory/` |   [Auto Memory](https://code.claude.com/docs/en/memory) · [Auto Memory Deep-dive](reports/claude-agent-memory.md) · [Rules](https://code.claude.com/docs/en/memory#organize-rules-with-claude/rules/) |\n| [**Checkpointing**](https://code.claude.com/docs/en/checkpointing) | automatic (file-edit tracking) |  |\n| [**Sessions**](https://code.claude.com/docs/en/sessions) | `--resume`, `--continue`, `/resume`, `/branch` |  |\n| [**Context Window**](https://code.claude.com/docs/en/context-window) | `/compact`, `/clear`, `/context` |  |\n| [**CLI Startup Flags**](https://code.claude.com/docs/en/cli-reference) | `claude [flags]` |  [Interactive Mode](https://code.claude.com/docs/en/interactive-mode) · [Env Vars](https://code.claude.com/docs/en/env-vars) |\n| **AI Terms** | |  |\n| [**Best Practices**](https://code.claude.com/docs/en/best-practices) | | [Prompt Engineering](https://github.com/anthropics/prompt-eng-interactive-tutorial) · [Extend Claude Code](https://code.claude.com/docs/en/features-overview) |\n| [**Prompt Library**](https://code.claude.com/docs/en/prompt-library) | |  |\n\n### 🔥 Hot\n\n| Feature | Location | Description |\n|---------|----------|-------------|\n| [**Ultrareview**](https://code.claude.com/docs/en/ultrareview)  | `/code-review ultra`, `claude ultrareview [target]` | [Tasks tracking](https://code.claude.com/docs/en/ultrareview#track-a-running-review) |\n| [**Eval Builder**](https://code.claude.com/docs/en/eval-builder)  | `/eval-builder` |  |\n| [**Devcontainers**](https://code.claude.com/docs/en/devcontainer) | `.devcontainer/` |  |\n| [**Channels**](https://code.claude.com/docs/en/channels)  | `--channels`, plugin-based | [Reference](https://code.claude.com/docs/en/channels-reference) |\n| [**No Flicker Mode**](https://code.claude.com/docs/en/fullscreen)  | `/tui fullscreen`, `CLAUDE_CODE_NO_FLICKER=1` |  |\n| [**Auto Mode**](https://code.claude.com/docs/en/permission-modes#eliminate-permission-prompts-with-auto-mode) | `--permission-mode auto`, `Shift+Tab` |  [Blog](https://claude.com/blog/auto-mode) |\n| [**Power-ups**](best-practice/claude-power-ups.md) | `/powerup` |  |\n| [**Fast Mode**](https://code.claude.com/docs/en/fast-mode)  | `/fast`, `\"fastMode\": true` |  |\n| [**Advisor**](https://code.claude.com/do\n...(README truncated)",
+      "is_new": false,
+      "interest_hits": [
+        "ai"
+      ],
+      "score": 39.0,
+      "summary": {
+        "one_liner": "面向 Claude Code 用户的实践手册，收集 Agent、Commands、Skills 等配置与工作流，帮开发者从 Vibe Coding 走向 Agentic Engineering。",
+        "highlights": [
+          "按 Subagents、Commands、Skills、Hooks、MCP、Plugins 等功能分类，标明配置文件位置与官方文档入口，便于查阅。",
+          "提供 Workflows 示例如 weather-orchestrator.md，并整理 Skills 用于大型 mono-repo 的报告，帮助设计多 Agent 工作流。",
+          "收录 Auto Mode、Ultrareview、Eval Builder、Channels、Devcontainers、No Flicker Mode、Fast Mode 等热门功能及命令或配置入口。",
+          "覆盖 Memory、Checkpointing、Sessions、Context Window、CLI Startup Flags 等日常开发与上下文管理要点。"
+        ],
+        "why_watch": "适合正在用 Claude Code 做 Agentic 编码的开发者与团队，想系统学习配置、工作流和最佳实践；建议重点看 How to Use、功能分类表、Workflows/Skills 报告，并与官方文档对照验证。",
+        "category": "AI 实践指南",
+        "risk_note": "主要是文档与示例聚合，功能以 Claude Code 版本和官方支持为限；配置可能涉及权限、MCP 或外部服务，需自行评估安全与成本。",
+        "source": "llm",
+        "detailed_intro": "这是一个聚焦 Claude Code 使用实践的知识仓库，主要用 HTML 页面组织内容，覆盖 Subagents、Commands、Skills、Workflows、Hooks、MCP、Plugins、Settings、Memory、Checkpointing、Sessions、上下文管理与 CLI 启动参数等机制，并给出对应文件位置和官方文档链接。README 还列出 Ultrareview、Eval Builder、Devcontainers、Channels、No Flicker Mode、Auto Mode、Power-ups、Fast Mode、Advisor 等热门功能，适合按功能查阅和模仿配置；具体安装与使用以仓库 How to Use 及官方文档为准。",
+        "tech_stack": [
+          "Claude Code",
+          "HTML",
+          "Markdown",
+          "Agentic Coding",
+          "MCP",
+          "Skills"
+        ],
+        "quick_start": "克隆或浏览仓库，阅读 How to Use 部分，按需查看 .claude/agents、commands、skills、hooks、settings 等示例与官方文档；具体安装命令以 README 及 Claude Code 官方文档为准。"
+      },
+      "board_source": "每周趋势",
+      "full_name": "shanraisshan/claude-code-best-practice"
+    },
+    {
+      "rank": 4,
+      "owner": "twobirdsfly",
+      "name": "Hentai-Park",
+      "url": "https://github.com/twobirdsfly/Hentai-Park",
+      "description": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
+      "language": "TypeScript",
+      "stars": 21142,
+      "forks": 2129,
+      "stars_today": 10070,
+      "topics": [],
+      "license_name": "AGPL-3.0",
+      "homepage": "",
+      "readme_excerpt": "[简体中文](README.md) · [繁體中文](docs/i18n/zh-Hant/README.md) · [日本語](docs/i18n/ja/README.md) · [한국어](docs/i18n/ko/README.md) · [English](docs/i18n/en/README.md) · [Español](docs/i18n/es/README.md) · [Русский](docs/i18n/ru/README.md) · [العربية](docs/i18n/ar/README.md)\n\n  成人内容聚合客户端。发现、阅读、观看与收藏，一站完成。\n\n 汇聚本子、里番、JAV、写真、视频、小说与游戏，跨站检索与内容管理贯穿阅读、观看和收藏。\n\n  下载  ·  产品演示  ·  功能  ·  常见问题  ·  反馈\n\n> **18+** 仅限成年人在当地法律允许的范围内使用。内容来自第三方站点；HentaiPark 不托管原站内容。\n\n## 下载与平台\n\n- **稳定版**：[v0.15.6](https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.6)\n- **体验版**：[v0.17.5](https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.17.5)\n\nHentaiPark 最初只为 Android 手机开发。**目前唯一推荐日常使用的是 Android 手机版。** 只有手机版的界面布局和操作体验经过真机实测与反复微调。Android 平板和其他各端都还处于原型验证阶段。\n\n- **Android 手机、Android 平板**：均可安装 Android 7.0+ APK，多数设备选 `arm64-v8a`。平板的大屏布局与交互仍在验证中。\n- **iPhone、iPad**：iOS 或 iPadOS 15 及以上可试用，IPA 需签名后安装。\n- **Windows**：按设备选择 x64 或 ARM64 安装程序或便携 ZIP。\n- **macOS**：原生客户端仍在开发，当前发布页暂无 macOS 安装包。\n- **Linux** 可在 Ubuntu 26.04 x86_64 上[本地构建和安装](docs/linux/DEVELOPMENT.md)原生预览版，发布页暂未提供安装包。\n- **Web**：可[自行部署](clients/web/DEPLOYMENT.md)供一人使用，远程访问需要实例凭据，建议使用 HTTPS，可信私网也可用 HTTP 直连。各端之间没有自动同步。\n\n[平台说明与安装方法](docs/PLATFORMS.md)\n\n## 产品演示\n\nhttps://github.com/user-attachments/assets/165f1524-9084-4437-bebb-fa9e23ebd316\n\n## 快速上手\n\n1. 在「发现」选择内容分类，浏览站点，或搜索作品、标签、链接与番号。\n2. 打开作品阅读或播放；将作品加入「收藏」，需要离线时选择下载。\n3. 从主页「继续看 → 全部」接着看，在「收藏 → 更新」查看新章节。\n\n需要登录或代理的站点，可在「我的 → 站点」与「我的 → 网络」中设置。\n\n## 功能概览\n\n| 功能 | 使用体验 |\n| --- | --- |\n| 跨站检索 | 按二次元、三次元和媒体类型筛选，多站搜索；粘贴链接或番号直达作品。 |\n| 阅读与观看 | 吃瓜图文与视频；漫画滚动、翻页与双页阅读；视频选集、倍速和续播；小说书签、标注与朗读。 |\n| 收藏与追更 | 分组整理收藏，保留阅读进度，查看新章节，订阅作者、频道与关键词。 |\n| 在线游戏 | 免下载安装包游玩网页游戏，可切换全屏与虚拟按键。 |\n| 离线与导出 | 下载漫画、视频、音声、小说、帖子与文章附件和游戏资源；导入导出 CBZ，将已完成的图集章节导出 PDF。 |\n| 榜单与反搜 | 浏览本子、里番与 JAV 榜单，用图片查找作品线索。 |\n| 作品资料 | 浏览、搜索与筛选作品资料，查看榜单原站详情，选择详情与搜索站点。 |\n| 原站互动信息 | 查看支持站点的评论、回复与图片，在支持的直播间显示弹幕。 |\n| 翻译与过滤 | 翻译标题、章节名、简介、标签、评论、正文、文本字幕和弹幕；当前语言词包优先，按标签屏蔽内容。 |\n| 隐私与备份 | 应用锁、无痕浏览、封面模糊，以及支持平台上的防截屏；备份收藏、进度、订阅与设置。 |\n\n## 支持的站点与服务\n\n[查看完整站点清单、排行榜与图片反搜服务](docs/SITES.md)\n\n**第三方插件**由各自的作者独立发布和维护。README 中的仓库推荐仅供参考，安装插件或更新前，请自行判断其安全性。\n\n## 必要限制与常见问题\n\n酒馆会把消息、对话历史、角色设定、用户人格及匹配的世界书内容发送给所选 AI 服务，可能产生费用。无痕对话不自动保存，生成回复时仍会发送这些内容。参见[酒馆与世界书](docs/SITES.md)。\n\n在线搜索联想默认关闭。开启后，站点可能在你提交搜索前收到输入内容。无痕模式会关闭在线联想，暂停自动检查订阅、书库、应用和插件更新。\n\n不同站点提供的阅读、播放、评论、订阅和下载能力各不相同，以应用内实际显示为准。站点更新可能要求先升级应用。\n\n图片反搜会将图片发送至所选服务；本机反搜历史未加密。手动登录时密码与 Cookie 可见，请留意屏幕分享。\n\n**站点打不开或内容不可用？**\n\n先检查网络，再按应用提示登录、完成年龄确认或站点验证。部分地区可能需要 VPN 或代理；内容与权限由原站决定。\n\n**评论和弹幕可以发送吗？**\n\n评论、回复与直播弹幕仅供阅读。部分游戏资源站需要回复解锁时，会先显示回复内容，经你确认后才发送。\n\n**如何保留收藏和进度？**\n\n在「我的 → 备份」导出或恢复 .parkbak。恢复时会合并数据。备份不含下载文件，可选择携带 Cookie 等站点登录与确认状态，供其他设备复用，过期或绑定设备的会话可能需要重新验证。含站点账号或 Cookie 的备份必须加密。\n\n手动备份默认使用密码加密。仅在不含凭据时才可选择明文，备份仍可能包含角色和聊天记录。自动备份使用本机密钥加密。旧版明文文件不会随升级加密，请妥善保管。\n\nWeb 备份默认包含模型连接设置和参数。导出模型 API 密钥需明确勾选并加密。原生端的书库备份不包含模型密钥。\n\n在线游戏存档不包含在 .parkbak 中；游戏内单独导入导出仅覆盖 localStorage，不含 IndexedDB，导出文件未加密。\n\n**如何反馈问题？**\n\n通过 Issues 提供应用版本、站点名称和复现步骤。请隐藏账号、Cookie、Token、备份文件与完整签名链接。\n\n[日志说明](docs/DIAGNOSTICS.md)\n\n## Star History\n\n## 题外话\n\n本来只是朋友吐槽找资源太麻烦，想着写个小玩具给他用，没想到会有这么多人感兴趣。\n\n安卓版其实两周左右就写得差不多了，原本打算接着适配其他端，结果 Claude 封号、Gemini 隔三差五弹验证、GPT 随时降智，更新节奏拖慢了不少。目前推荐优先用安卓版。\n\n大家遇到问题欢迎提 [issue](https://github.com/twobirdsfly/Hentai-Park/issues)，也欢迎提 [PR](https://github.com/twobirdsfly/Hentai-Park/pulls) 帮助优化项目。\n\n---\n\n[AGPL-3.0 · 许可证](LICENSE) · [第三方声明](docs/licenses/README.md) · [平台说明](docs/PLATFORMS.md)",
+      "is_new": false,
+      "interest_hits": [],
+      "score": 33.0,
+      "summary": {
+        "one_liner": "面向成年人的跨平台成人内容聚合客户端，汇集图集、视频、音声、小说与游戏，提供统一搜索、阅读播放、订阅与离线下载。",
+        "highlights": [
+          "多站统一检索，按二次元、三次元和媒体类型筛选，粘贴链接或番号可直达作品。",
+          "支持漫画滚动、翻页与双页阅读，视频选集、倍速与续播，小说书签、标注与朗读。",
+          "可下载漫画、视频、音声、小说、帖子附件及游戏资源，导入导出 CBZ 并导出完成图集 PDF。",
+          "提供榜单、图片反搜、站点评论/回复/弹幕、翻译与标签屏蔽，以及应用锁、无痕浏览、封面模糊和备份。"
+        ],
+        "why_watch": "适合需要跨站聚合成人内容、统一搜索与离线管理的成年用户，且能接受 Android 手机为主、其他端不成熟的现状。建议重点看 docs/PLATFORMS.md、docs/SITES.md 与站点/下载/隐私限制说明，并自行评估第三方插件安全性。",
+        "category": "成人内容客户端",
+        "risk_note": "内容来自第三方站点，功能与可用性因站点而异，需遵守当地法律与站点规则；部分端未成熟，备份与凭据、反搜隐私及 AI 服务费用需注意。",
+        "source": "llm",
+        "detailed_intro": "HentaiPark 是一个成人内容聚合客户端，连接多个第三方站点，按二次元、三次元和媒体类型筛选并多站搜索，也能粘贴链接或番号直达作品。它支持漫画滚动/翻页/双页阅读、视频选集与倍速续播、小说书签标注与朗读，并提供收藏分组、追更订阅、榜单、图片反搜、在线游戏、CBZ/PDF 导出及隐私与备份功能。Android 手机版是唯一推荐日常使用的版本，平板与其他端多为原型或受限阶段；内容来自第三方站点，应用不托管原站内容。",
+        "tech_stack": [
+          "TypeScript",
+          "Android (APK, arm64-v8a)",
+          "iOS/iPadOS (IPA, 需签名)",
+          "Windows (x64/ARM64 安装程序或便携 ZIP)",
+          "Web (自行部署)",
+          "AGPL-3.0"
+        ],
+        "quick_start": "从 GitHub Releases 下载 Android 7.0+ 手机版 APK（多数设备选 arm64-v8a）并安装；或按 README 自行构建 Web/其他平台。安装后在「发现」分类或搜索，打开作品阅读/播放，收藏并按需下载；需登录或代理的站点可在「我的 → 站点」与「我的 → 网络」设置。"
+      },
+      "board_source": "每周趋势",
+      "full_name": "twobirdsfly/Hentai-Park"
+    },
+    {
+      "rank": 5,
+      "owner": "Ray-lea",
+      "name": "Argus",
+      "url": "https://github.com/Ray-lea/Argus",
+      "description": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
+      "language": "Rust",
+      "stars": 29145,
+      "forks": 968,
+      "stars_today": 11319,
+      "topics": [
+        "gpui",
+        "process-manager",
+        "rust",
+        "system-monitor",
+        "task-manager",
+        "windows",
+        "windows-11"
+      ],
+      "license_name": "AGPL-3.0",
+      "homepage": "https://argustask.com",
+      "readme_excerpt": "# Argus\n\n**快速、现代、信息丰富的 Windows 任务管理器**\n\n[-0078D4)](#-系统要求)\n\n   赞助商  ·  成为赞助商\n\n[特性](#-特性) · [对比](#-与系统任务管理器对比) · [下载](#-下载) · [文档](#-文档) · [交流与反馈](#-交流与反馈)\n\nArgus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组件构建界面，图表曲线随屏幕刷新率连续流动。项目名称取自希腊神话中的百眼巨人阿尔戈斯（Argus Panoptes）。\n\n## ⚡ 与系统任务管理器对比\n\n| | Argus | 系统任务管理器 |\n| --- | --- | --- |\n| 页面切换与排序 | 28–52 ms | 127–871 ms |\n| 冷启动 | 739 ms | 2970 ms |\n| 资源占用的历史 | 默认保留 30 天，可回看任一时刻最忙的进程 | 性能页曲线显示最近 60 秒 |\n| 硬件读数 | CPU 温度（需开启内核传感器）与功耗、磁盘健康与 SMART 属性 | 不显示 CPU 温度与磁盘健康 |\n| 排查 | 文件占用、端口与连接、资源泄漏提示 | 无；连接与文件句柄需借助资源监视器 |\n\n表中耗时为空闲电脑上从单击（冷启动从启动程序）到窗口完整显示目标画面的中位数。电脑繁忙时差距更大：系统任务管理器排序要等 2.5 秒，Argus 仍在 100 ms 以内。完整对比与测量条件见[与系统任务管理器对比](docs/start/comparison.md)。\n\n## ✨ 特性\n\n       进程 ：按应用、进程树或列表查看，支持搜索、排序与结束进程树；可多选批量结束或调整优先级与 CPU 核心，支持进程检查（句柄、模块、线程）并标出疑似资源泄漏。\n       性能 ：CPU 每核心、频率、温度与功耗，网络速率，以及内存、磁盘（SMART）与显卡详情\n\n       历史回溯 ：选择时间范围后单击曲线上的任意时刻，查看当时最忙的进程\n       文件占用 ：将文件或文件夹拖入窗口，列出占用它的进程\n\n       右键调整 ：设置优先级、开启效率模式，或添加规则在每次启动时应用\n       连接与端口 ：按端口查找连接及所属进程，可直接断开\n\n       AI 访问 ：本机的 AI 客户端可通过 MCP 只读查询进程、性能、历史记录、服务与启动项，默认关闭（ 使用说明 ）\n\n  服务与启动项  启停、删除服务，修改启动类型；启用、禁用或删除启动项。启动页包含非系统计划任务，可按位置筛选。\n  托盘与监控  托盘图标实时显示 CPU 占用，桌面监控与任务栏监控常驻显示读数； Ctrl + Alt + Esc  随时显示或隐藏窗口\n\n  替换任务管理器  可 替换系统任务管理器 并响应  Ctrl + Shift + Esc ；可运行新任务、重新启动资源管理器。运行新任务时可选择五种运行身份。\n  外观与语言  Mica 材质，跟随系统强调色与深浅主题；支持 14 种界面语言\n\n  应用内更新  稳定版与测试版通道，后台下载，可查看更新说明\n  权限与隐私  标准权限即可查看全部进程；特权服务与管理员运行可按需开启。不含使用遥测与自动崩溃上报（ 隐私策略 ）\n\n 以上为示意动画，可在 [官方网站](https://argustask.com/) 直接交互体验。\n\n## 📦 下载\n\n可在 [GitHub Releases](https://github.com/Ray-lea/Argus/releases/latest) 或[官网下载页](https://argustask.com/download/)获取最新版本。\n\n安装版与免安装版的区别、下载校验与更新方法见[安装与更新](docs/start/install.md)。\n\n## 🔒 隐私政策\n\nArgus 在本机处理进程、硬件、网络连接与资源占用数据。设置、历史记录和诊断日志保存在本机。Argus 不含使用行为遥测、广告追踪或自动崩溃上报。\n\n自动更新、驱动下载、外部服务与反馈涉及的数据处理方式见[隐私政策](PRIVACY.md#简体中文)（[English](PRIVACY.md#english)）。\n\n## 💻 系统要求\n\n- **操作系统**：Windows 10 22H2（内部版本 19045）及以上版本（含 Windows 11），支持 x64 与 ARM64 架构\n- **图形**：支持 DirectX 11 的图形设备与驱动\n\n已验证的系统版本、功能差异与权限要求详见[兼容范围](docs/guide/hardware-data.md#系统兼容范围)。\n\n## 🔑 快捷键\n\n| 操作 | 按键 |\n| --- | --- |\n| 切换页面 |  Ctrl + 1  …  Ctrl + 9  |\n| 下一个 / 上一个页面 |  Ctrl + Tab  /  Ctrl + Shift + Tab  |\n| 搜索当前页面 |  Ctrl + F  |\n| 临时暂停刷新 | 按住  Ctrl ，松开后恢复（进程页、性能页） |\n| 打开详细信息 |  Enter  |\n| 结束进程 |  Alt + E  或  Delete （ Shift + Delete  跳过确认） |\n| 显示或隐藏窗口（全局） |  Ctrl + Alt + Esc  |\n\n完整按键列表可在“设置 → 快捷键 → 查看快捷键”中查看，更多操作说明请参阅[使用指南](docs/guide/README.md)。\n\n## 📚 文档\n\n除仓库内文档外，亦可浏览[在线文档](https://argustask.com/docs/)（含稳定版与开发版）。\n\n| 文档 | 内容概览 |\n| --- | --- |\n| [入门](docs/start/quick-start.md) | 快速入门、Argus 简介、安装与更新、与系统任务管理器的对比 |\n| [使用指南](docs/guide/README.md) | 界面与操作、后台常驻与快捷键、设置说明、硬件数据的来源与限制 |\n| [开发指南](docs/development/README.md) | 开发环境与命令、构建与缓存机制、性能基线与测量方法 |\n| [架构](docs/architecture/README.md) | 系统分层与数据流、技术栈选型、各模块职责 |\n| [设计](docs/design/README.md) | 设计原则、曲线动画实现、窗口外观与材质 |\n| [已知问题](docs/known-issues.md) | 当前版本的已知限制 |\n| [更新日志](changelog/zh-CN.md) | 历次版本的详细变更 |\n\n## 💬 交流与反馈\n\n使用问题可在 [GitHub 讨论区](https://github.com/Ray-lea/Argus/discussions/categories/q-a)提问。也欢迎加入[官方 Discord 服务器](https://discord.gg/DUJzvrTNDq)或 QQ 群反馈问题、提出建议与交流使用心得，或加入 Telegram 频道获取版本更新与项目动态。这三个入口也可在应用内“关于”页（加入服务器、加入 QQ 群、加入频道）打开。\n\n## 🔧 从源码构建\n\n构建前需准备以下环境：\n\n- Rust `stable-x86_64-pc-windows-msvc` 或 `stable-aarch64-pc-windows-msvc` 工具链（1.100.0 及以上）\n- Node.js 26.15.0 及以上的 26.x 版本（亦支持 24.24.0 及以上的 24.x LTS）与 pnpm 12.30.1\n- Visual Studio Build Tools（勾选“使用 C++ 的桌面开发”工作负载）\n\n在仓库根目录下使用 PowerShell 运行：\n\n```powershell\n.\\start.bat           # 开发模式：Rust 与资源文件修改后自动编译并重启，编译失败时保留当前实例\n.\\start.bat build     # 发布构建：生成 target\\release\\argus.exe\n```\n\n代码检查、打包安装程序与清理缓存等更多命令，请参阅[开发指南](docs/development/README.md)。\n\n## 🤝 参与贡献\n\n欢迎提交问题与拉取请求，参与前请先阅读[贡献指南](.github/CONTRIBUTING.md)。安全漏洞请按[安全策略](.github/SECURITY.md)私下报告。\n\n## 🧭 路线图\n\n已发布的变化见[更新日志](changelog/zh-CN.md)，后续计划见[路线图](docs/roadmap.md)。当前工作包括以下两项。\n\n- [ ] **硬件传感器扩展**：基于官方 PawnIO 驱动持续扩大消费级硬件的传感器覆盖范围（当前支持见[硬件支持范围](docs/guide/hardware-data.md)）\n- [ ] **快捷键扩展**：区分左右修饰键，支持仅由修饰键或两个普通键组成的组合\n\n## 🙏 致谢\n\nArgus 构建于以下开源项目之上，谨致谢忱：\n\n| 项目 | 用途 |\n| --- | --- |\n| [GPUI Kit](https://gpui-kit.com/) | 原生桌面组件、窗口、表格与曲线 |\n| [windows-rs](https://github.com/microsoft/windows-rs) | Windows 原生接口的 Rust 绑定 |\n| [Biome](https://biomejs.dev/)、[NSIS](https://nsis.sourceforge.io/) | 开发检查与 Windows 打包 |\n| [serde](https://serde.rs/)、[reqwest](https://github.com/seanmonstar/reqwest) 等 Rust crate | 序列化、网络请求等基础功能 |\n| [PawnIO](https://pawnio.eu/)、[PawnIO.Modules](https://github.com/namazso/PawnIO.Modules) | 可选内核传感器所用的签名驱动与采集模块 |\n| [ZenStates-Core](https://github.com/irusanov/ZenStates-Core)、[LibreHardwareMonitor](h\n...(README truncated)",
+      "is_new": false,
+      "interest_hits": [],
+      "score": 32.0,
+      "summary": {
+        "one_liner": "基于 Rust 与 GPUI 的 Windows 任务管理器，替代系统任务管理器，提供进程、性能、历史与连接等多功能。",
+        "highlights": [
+          "进程页支持按应用、进程树或列表查看，搜索排序，结束进程树，多选批量结束并调整优先级与 CPU 核心。",
+          "性能页显示 CPU 每核心、频率、温度与功耗、网络速率，以及内存、磁盘 SMART 与显卡详情。",
+          "历史回溯可选时间范围并点击曲线任意时刻，查看当时最忙的进程；默认保留 30 天历史。",
+          "文件占用可将文件或文件夹拖入窗口列出占用进程；连接与端口可按端口查找并直接断开。"
+        ],
+        "why_watch": "适合需要更快启动、更丰富硬件读数与历史排查的 Windows 用户。建议重点看对比文档、硬件数据来源与限制、MCP 访问说明及已知问题，确认传感器与权限需求。",
+        "category": "系统工具",
+        "risk_note": "需 Windows 10 22H2 及以上与 DirectX 11 设备；CPU 温度等传感器依赖内核传感器或 PawnIO 驱动，部分功能受硬件与权限限制。",
+        "source": "llm",
+        "detailed_intro": "Argus 是一款现代 Windows 任务管理器，用 Rust 直接调用 Windows 原生接口，并基于 GPUI Kit 构建原生界面，图表随屏幕刷新率连续流动。它以进程、性能、历史回溯、文件占用、连接端口、服务与启动项等页面组织功能，可替换系统任务管理器并响应 Ctrl+Shift+Esc，支持托盘与桌面/任务栏常驻监控。数据本地处理，默认不含遥测与自动崩溃上报。",
+        "tech_stack": [
+          "Rust",
+          "GPUI Kit",
+          "windows-rs",
+          "Windows 10/11",
+          "MCP",
+          "NSIS"
+        ],
+        "quick_start": "从 GitHub Releases 或官网下载页获取安装版或免安装版，按安装说明安装后即可使用；替换系统任务管理器可设置响应 Ctrl+Shift+Esc。源码构建需 Rust 1.100.0+、Node.js 26.x 或 24.x LTS、pnpm 与 Visual Studio Build Tools，并在仓库根目录运行 .\nstart.bat。"
+      },
+      "board_source": "每周趋势",
+      "full_name": "Ray-lea/Argus"
+    },
+    {
+      "rank": 7,
+      "owner": "mksglu",
+      "name": "context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+      "language": "JavaScript",
+      "stars": 43234,
+      "forks": 2847,
+      "stars_today": 4725,
+      "topics": [
+        "antigravity",
+        "claude",
+        "claude-code",
+        "claude-code-hooks",
+        "claude-code-plugins",
+        "claude-code-skill",
+        "codex",
+        "codex-cli"
+      ],
+      "license_name": "Other",
+      "homepage": "https://contextmode.ai/engine",
+      "readme_excerpt": "# Context Mode\n\n**A free, local plugin for 11 coding agents. It keeps tool output out of your agent's context window and keeps all usage data on your machine. The plugin is free forever.**\n\nAgents installing this repo: read [install.md](install.md).\n\n**43K GitHub stars · 1.3M npm downloads** (read 2026-12-20, [stats.json](stats.json)) · on the Hacker News front page and GitHub Trending: [charts and sources](#adoption-stars-and-npm-downloads)\n\n> The Context Mode plugin is free and local, with its source open on GitHub. **Context Mode Gateway** is a separate hosted service with its own account and subscription. It takes the same idea from tool output to the whole conversation: Gateway Recall keeps long sessions searchable, and Gateway Memory shares what your agents learn across sessions and tools. [See how the Gateway works](https://contextmode.ai/docs/how-saving-works?utm_source=github&utm_medium=readme&utm_content=quote)\n\n**Contents:** [Why](#why) · [Adoption](#adoption-stars-and-npm-downloads) · [Install](#install) · [Try it](#try-it) · [Use cases](#use-cases) · [Benchmarks](#benchmarks) · [How it works](#how-it-works) · [Tools](#tools) · [Security and privacy](#security-and-privacy) · [Context Mode Gateway](#context-mode-gateway) · [License](#license) · [Community](#community)\n\n## Why\n\nA coding agent reads files, runs commands and fetches pages, and every result goes into its context window.\nThe Context Mode plugin runs that work in a local sandbox, keeps the full output in a SQLite index on your machine, and gives the agent the part it asks for.\n\n- **The plugin is free forever.** Use it at home and at work, free of charge, under a source-available license.\n- **Runs on your machine.** The hooks, the sandbox and search run as local processes next to your agent.\n- **The plugin keeps your data on your machine.** Every index lives in `~/.context-mode`: one `context.db` per project.\n- **Zero telemetry.** The plugin keeps all usage data on your machine. [Security and privacy](#security-and-privacy) lists each network call it makes.\n- **Works offline after install.** Sandbox runs, file indexing and search use local SQLite and your own runtimes.\n- **Code Mode.** The agent writes a short script instead of reading the data, and only what the script prints reaches the context: see [How it works, step 5](#code-mode).\n- **Small replies.** On the 36 bench rows with 10 KB or more of raw output, the plugin's median reply is 99.4% smaller than the raw output.\n\n## Adoption: stars and npm downloads\n\nOpen the [interactive chart](https://contextmode.ai/open-source/stats?utm_source=github&utm_medium=readme&utm_content=adoption#daily) and point at a bar to read its value. Tabs there show days, weeks, months and years. Stars come from the GitHub GraphQL API (`starredAt`); npm downloads come from `api.npmjs.org/downloads/range`. The total up to 2026-10-29 is 683K npm downloads (`stats.json` keeps a daily copy). A daily job redraws both charts.\n\n- **Hacker News.** \"MCP server that reduces Claude Code context consumption by 98%\" reached the front page with 570+ points and 107 comments on 2026-02-28 ([thread](https://news.ycombinator.com/item?id=47193064)).\n- **GitHub Trending.** A bot that watches GitHub Trending logged the repo there on 14 days from 2026-04-24 to 2026-10-17 ([uibm/trending-watcher](https://github.com/uibm/trending-watcher/issues?q=%22mksglu%2Fcontext-mode%22)).\n\nStarred by engineers at these companies: each name is the company field of 2 or more stargazer profiles, read with the GitHub GraphQL API on 2026-11-01 ([data](docs/assets/readme/data/stargazer-companies.json)).\n\n## Install\n\nPick your agent: [Claude Code](#install-claude-code) · [Codex](#install-codex) · [Gemini CLI](#install-gemini) · [Qwen Code](#install-qwen) · [Pi](#install-pi) · [OMP](#install-omp) · [OpenCode](#install-opencode) · [Copilot CLI](#install-copilot-cli) · [Kiro](#install-kiro) · [VS Code](#install-vscode) · [ZCode](#install-zcode)\n\nOpen its block and copy its own install command. Each block also holds the update, check and remove steps, and the [Install guide](docs/install/README.md) walks through them. To remove the plugin, follow [Uninstall](docs/install/README.md#uninstall). Keep `~/.context-mode` when you uninstall: the plugin and the Private AI Gateway CLI both store files there.\n\nThe plugin needs Node 24.15.0 or later, from the engines field in [package.json](package.json). On Windows, add Git for Windows: the shell tools run in Git Bash, an\n...(README truncated)",
+      "is_new": false,
+      "interest_hits": [
+        "agent",
+        "cli"
+      ],
+      "score": 40.0,
+      "summary": {
+        "one_liner": "面向编码 Agent 的本地免费插件，把工具输出放进沙箱和 SQLite 索引，按需检索，减少上下文占用。",
+        "highlights": [
+          "工具输出先进入本地沙箱，全文存入 SQLite 索引，Agent 按需检索，避免整段输出占满上下文。",
+          "Code Mode 让 Agent 编写短脚本处理数据，仅脚本打印内容进入上下文。",
+          "在 36 条原始输出不小于 10 KB 的测试行中，中等回复较原始输出小 99.4%。",
+          "支持 11 款编码 Agent，含 Claude Code、Codex、OpenCode、Gemini CLI、Copilot CLI 等，安装后可离线运行。"
+        ],
+        "why_watch": "适合希望降低 Claude Code、Codex 等 Agent 上下文消耗、处理大体积工具输出的开发者。建议重点看安装与 Agent 兼容性文档、Code Mode 工作原理，以及 36 条基准测试的原始数据与方法。",
+        "category": "AI Agent 工具",
+        "risk_note": "核心插件免费但采用 source-available 许可；独立 Gateway 需账号与订阅。依赖 Node 24.15+，Windows 需 Git for Windows，且需按 Agent 安装。",
+        "source": "llm",
+        "detailed_intro": "它在编码 Agent 读取文件、执行命令或抓取页面时，把完整输出交给本地沙箱处理，全文索引存到机器上的 SQLite（每项目一个 context.db），Agent 只拿到自己需要的片段。Code Mode 让 Agent 写短脚本，脚本打印内容才进入上下文。支持 Claude Code、Codex、Pi、OMP、OpenCode、Gemini CLI、Copilot CLI 等 11 个 Agent，安装后可离线使用，数据与使用记录留在本地，零遥测。另有独立的付费 Gateway 服务，提供会话检索与跨会话记忆。",
+        "tech_stack": [
+          "JavaScript/TypeScript",
+          "Node.js 24.15+",
+          "SQLite FTS5",
+          "本地沙箱",
+          "Claude Code / Codex / OpenCode / Gemini CLI / Copilot CLI",
+          "npm"
+        ],
+        "quick_start": "先安装 Node 24.15.0 或更高版本；Windows 还需 Git for Windows（工具在 Git Bash 运行）。按 Agent 选择安装命令，复制对应块执行；可用更新、检查与卸载步骤，卸载时保留 ~/.context-mode 以保留数据。"
+      },
+      "board_source": "每周趋势",
+      "full_name": "mksglu/context-mode"
+    },
+    {
+      "rank": 8,
+      "owner": "abhinavxd",
+      "name": "libredesk",
+      "url": "https://github.com/abhinavxd/libredesk",
+      "description": "Open-source, self-hosted customer support desk in a single binary. A lightweight alternative to Intercom, Zendesk, Chatwoot.",
+      "language": "Go",
+      "stars": 5596,
+      "forks": 518,
+      "stars_today": 1662,
+      "topics": [
+        "ai-agent",
+        "chat-widget",
+        "customer-service",
+        "customer-success",
+        "customer-support",
+        "customer-support-automation",
+        "golang",
+        "helpcenter"
+      ],
+      "license_name": "AGPL-3.0",
+      "homepage": "https://libredesk.io",
+      "readme_excerpt": "Open source, self-hosted customer support software for email, live chat, and WhatsApp. Distributed as a single binary.\n\nVisit [libredesk.io](https://libredesk.io) for more info. Check out the [**live demo**](https://demo.libredesk.io/).\n\n## Features\n\n### Inbox and channels\n\n- **Shared inbox:** Handle email, live chat, and WhatsApp conversations in one place.\n- **Live chat:** Add a real-time chat widget to your website.\n- **WhatsApp:** Connect a number through the Meta Cloud API.\n- **Inbox organization:** Use teams, tags, custom statuses, custom attributes, snoozing, and search.\n\n### Help center and AI\n\n- **Help center:** Publish a searchable, multilingual knowledge base.\n- **AI assistant:** Answer live chat questions using your knowledge base and hand conversations to an agent when needed.\n- **Agent copilot:** Draft replies, summarize conversations, and find answers without leaving the inbox.\n\n### Workflow and reporting\n\n- **Automations:** Tag, assign, and route conversations using rules you define.\n- **Macros:** Send saved replies and apply conversation actions in one step.\n- **Auto assignment:** Distribute incoming conversations by agent capacity or your own criteria.\n- **SLA management:** Set response targets and get notified about conversations at risk of breaching them.\n- **CSAT and analytics:** Collect customer ratings and track response times, resolution rates, and agent activity.\n\n### Administration and integrations\n\n- **Permissions and SSO:** Create roles with per-action permissions and sign in through Google, Microsoft, or another OIDC provider.\n- **Activity logs:** Review actions performed by agents and admins.\n- **API and webhooks:** Connect LibreDesk to other systems and workflows.\n\nSee [libredesk.io](https://libredesk.io) for the full feature set, or try the [live demo](https://demo.libredesk.io/).\n\n## Installation\n\n### Railway (1-click deploy)\n\nThe fastest way to get a libredesk instance running. Railway provisions the app, Postgres, and Redis for you.\n\n__________________\n\n### Docker\n\nThe latest image is available on DockerHub at [`libredesk/libredesk:latest`](https://hub.docker.com/r/libredesk/libredesk/tags?page=1&ordering=last_updated&name=latest)\n\n```shell\n# Download the compose file and sample config file in the current directory.\ncurl -LO https://github.com/abhinavxd/libredesk/raw/main/docker-compose.yml\ncurl -LO https://github.com/abhinavxd/libredesk/raw/main/config.sample.toml\n\n# Copy the config.sample.toml to config.toml and edit it as needed.\ncp config.sample.toml config.toml\n\n# Run the services in the background.\ndocker compose up -d\n\n# Setting System user password.\ndocker exec -it libredesk_app ./libredesk --set-system-user-password\n```\n\nGo to `http://localhost:9000` and login with username `System` and the password you set using the `--set-system-user-password` command.\n\nSee [installation docs](https://docs.libredesk.io/getting-started/installation)\n\n__________________\n\n### Binary\n- Download the [latest release](https://github.com/abhinavxd/libredesk/releases) and extract the libredesk binary.\n- Edit config.toml as needed.\n- `./libredesk --install` to setup the Postgres DB.\n- Run `./libredesk --set-system-user-password` to set the password for the System user.\n- Run `./libredesk` and visit `http://localhost:9000` and login with email `System` and the password you set using the --set-system-user-password command.\n\nSee [installation docs](https://docs.libredesk.io/getting-started/installation)\n__________________\n\n## Developers\n\n- If you are interested in contributing, **please read [CONTRIBUTING.md](./CONTRIBUTING.md) first**.\n- For local development and setup, refer to the [developer setup](https://docs.libredesk.io/contributing/developer-setup).\n- For planned features and project direction, see [ROADMAP.md](./ROADMAP.md).\n\nThe backend is written in Go and the frontend is Vue.js 3 with Shadcn UI.\n\n## Translators\nYou can help translate libredesk into your language on [Crowdin](https://crowdin.com/project/libredesk).",
+      "is_new": false,
+      "interest_hits": [
+        "ai",
+        "agent",
+        "automation"
+      ],
+      "score": 38.65,
+      "summary": {
+        "one_liner": "单二进制自托管客服工单系统，整合邮箱、实时聊天与 WhatsApp，替代 Intercom、Zendesk、Chatwoot。",
+        "highlights": [
+          "共享收件箱把邮件、实时聊天和 WhatsApp 对话集中到一个工作区，便于团队统一处理。",
+          "AI 助手可基于知识库回答实时聊天问题，并在需要时把对话交给人工客服。",
+          "客服副驾驶可起草回复、总结对话并在不离开收件箱的情况下查找答案。",
+          "支持规则自动打标、分配与路由、自动分配、SLA 提醒、CSAT 评分与响应时间等分析。"
+        ],
+        "why_watch": "适合需要自托管客服系统并希望整合多渠道的团队与开发者。建议重点看安装与配置文档、AI 知识库接入方式，以及与 Chatwoot、Intercom、Zendesk 在功能和运维成本上的差异。",
+        "category": "客服系统",
+        "risk_note": "需自行维护 Postgres、Redis 和部署环境；AI 能力依赖知识库与外部服务配置，WhatsApp 还需通过 Meta Cloud API 连接号码。",
+        "source": "llm",
+        "detailed_intro": "LibreDesk 是开源自托管客服台，面向需要统一处理邮件、实时聊天和 WhatsApp 会话的团队。它用 Go 编写并打包为单个二进制，配合 Postgres 与 Redis 运行；支持共享收件箱、知识库、AI 助手与客服副驾驶、自动分配、SLA、CSAT 与分析，以及 SSO、API 与 Webhook。部署可通过 Docker Compose 或二进制方式进行，界面面向客服代理和管理员。",
+        "tech_stack": [
+          "Go",
+          "Vue.js 3",
+          "Shadcn UI",
+          "PostgreSQL",
+          "Redis",
+          "Docker Compose"
+        ],
+        "quick_start": "可下载最新 release 并运行 ./libredesk --install 初始化 Postgres，再执行 --set-system-user-password 设置 System 用户密码，随后运行 ./libredesk 并访问 http://localhost:9000 登录；也可用 Docker Compose 部署。"
+      },
+      "board_source": "每周趋势",
+      "full_name": "abhinavxd/libredesk"
+    },
+    {
+      "rank": 9,
+      "owner": "google-gemini",
+      "name": "gemini-skills",
+      "url": "https://github.com/google-gemini/gemini-skills",
+      "description": "Skills for the Gemini API, SDK and model/agent interactions",
+      "language": "Python",
+      "stars": 7438,
+      "forks": 737,
+      "stars_today": 2090,
+      "topics": [
+        "gemini",
+        "gemini-api",
+        "skills"
+      ],
+      "license_name": "Apache-2.0",
+      "homepage": "https://ai.google.dev/gemini-api/docs",
+      "readme_excerpt": "# Gemini API skills\n\nA library of skills for the Gemini API, SDK and model interactions.\n\n## About\n\nLLMs have fixed knowledge, being trained at a specific point in time. Software\ndev is fast paced and changes often, where new libraries are launched every day\nand best practices evolve quickly.\n\nThis leaves a knowledge gap that language models can't solve on their own. For\nexample, models don't know about themselves when they're trained, and they\naren't necessarily aware of subtle changes in best practices (like [thought\ncirculation](https://aistudio.google.com/docs/thought-signatures.md)) or SDK\nchanges.\n\n[Skills](https://agentskills.io/) are a lightweight technique for adding\nrelevant context to your agents. This repo contains skills related to building\napps powered by the Gemini API.\n\n### Performance\n\nOur evaluations found that adding this skill improved an agent's ability to\ngenerate correct API code following best practices to 87% with Gemini 3 Flash\nand 96% with Gemini 3.1 Pro. For more details, see our blog post:\n[Closing the knowledge gap with agent skills](https://developers.googleblog.com/closing-the-knowledge-gap-with-agent-skills/).\n\n## Skills in this repo\n\n> [!IMPORTANT]\n> The `vertex-ai-api-dev` skill has moved to\n> [skills/cloud/gemini-api](https://github.com/google/skills/tree/main/skills/cloud/gemini-api).\n\n| Skill | Description |\n| :--- | :--- |\n| [`gemini-api-dev`](skills/gemini-api-dev) | Skill for building apps with the [Gemini API](https://aistudio.google.com/docs/interactions-overview) (Interactions API and Decisions API). Covers text generation, multi-turn chat, streaming, function calling, structured output, calibrated decisions (`gemini-decision-2`), image generation and editing (`gemini-nano-banana-3` / Nano Banana 3), music generation and editing (`lyria-4`), audio transcription (`gemini-transcribe-1`), speech generation (TTS), Voice Design, Voice Replication, managed agents, Deep Research, deprecated model guardrails, and both Python and TypeScript SDKs. |\n| [`gemini-api-cli`](skills/gemini-api-cli) | Skill for calling the Gemini API from the shell with [`gemini-api`](https://github.com/google-gemini/gemini-api-cli). Covers text and media generation (`image`, `tts`, `music`, `video`), file and YouTube analysis, transcription, Deep Research, Antigravity sandboxes, and `--jq` / `--body` scripting. |\n| [`gemini-embeddings-rag`](skills/gemini-embeddings-rag) | Skill for building RAG with Gemini embeddings and File Search. Covers `gemini-embedding-2`, `gemini-embedding-001`, retrieval design, vector stores, File Search stores, metadata filters, and citations. |\n| [`gemini-live-api-dev`](skills/gemini-live-api-dev) | Skill for building real-time, bidirectional audio/video streaming apps with **Gemini Live 1** (`gemini-live-1`), **Gemini Live Duplex 1** (`gemini-live-duplex-1`), and the **Live Interactions API** (WebRTC and WebSocket on `v1beta`), alongside `BidiGenerateContent` (`gemini-live-1`, `gemini-4-live` for Free tier/history seeding, `gemini-4-live-translate`, and `gemini-transcribe-live-1`). Covers interaction-scoped ephemeral auth tokens, default voice `Fola`, voice activity detection, background reasoning, async tools, reconnection, live translation, and live transcription. |\n| [`gemini-omni-flash-api`](skills/gemini-omni-flash-api) | Specialized generative AI video skill focused on Gemini Omni 1.2 Flash (`gemini-omni-1.2-flash`), video editing, image and video referenced generation, first and last frame transitions, and video extensions (3s–10s per turn, up to 30s total) using the Interactions API. |\n| [`genie-4-live-world`](skills/genie-4-live-world) | Skill for building real-time interactive 3D/video world generation and simulation apps with Genie 4 (`models/genie-4`) over the Live Interactions API (`interactions.connect` via WebRTC and WebSocket), including ephemeral auth tokens, `world_setup`, keyboard `user_action` controls, and mid-session prompt steering. |\n\n## Installation\n\nYou can install these skills across your preferred AI coding assistants and package managers:\n\n### Using [Vercel skills CLI](https://skills.sh)\n\n```sh\n# Interactively browse and install skills.\nnpx skills add google-gemini/gemini-skills --list\n\n# Install a specific skill (e.g., gemini-api-dev).\nnpx skills add google-gemini/gemini-skills --skill gemini-api-dev\n```\n\n### Using [Context7 skills CLI](https://context7.com)\n\n```sh\n# Interactively browse and install skills.\nnpx ctx7 skills install /google-gemini/ge\n...(README truncated)",
+      "is_new": false,
+      "interest_hits": [
+        "agent",
+        "python"
+      ],
+      "score": 34.36,
+      "summary": {
+        "one_liner": "一套面向 Gemini API/SDK 与模型交互的 Agent Skills 库，用于补充 LLM 知识过时、生成 API 代码不符合最佳实践的问题。",
+        "highlights": [
+          "gemini-api-dev 覆盖 Interactions API 与 Decisions API，包括文本生成、多轮对话、流式、函数调用、结构化输出、决策、图像/音乐/音频/TTS/语音设计与复制、托管 agent、Deep Research 及 Python/TypeScript SDK。",
+          "gemini-api-cli 聚焦从 shell 调用 Gemini API，支持文本与媒体生成、文件与 YouTube 分析、转录、Deep Research、Antigravity sandboxes，并提供 --jq / --body 脚本化。",
+          "gemini-embeddings-rag 覆盖 gemini-embedding-2/001、检索设计、向量库、File Search stores、metadata filters 与 citations，适合构建 RAG。",
+          "gemini-live-api-dev 覆盖 Gemini Live 1/Duplex 1 与 Live Interactions API（WebRTC/WebSocket v1beta），含 BidiGenerateContent、临时认证 token、语音活动检测、异步工具、重连、实时翻译与转录。"
+        ],
+        "why_watch": "适合使用 Gemini API/SDK 开发应用、或让 AI 编程助手生成 Gemini 相关代码的开发者。建议重点看 skills 目录各技能的具体覆盖范围、安装方式，以及 README 链接的评估博客与对比/最佳实践说明。",
+        "category": "AI 开发工具",
+        "risk_note": "主要依赖 Gemini API 及相关服务/模型，可能产生 API 调用成本；部分技能或模型可能随版本变化，README 也提示 vertex-ai-api-dev 已迁移至其他仓库。",
+        "source": "llm",
+        "detailed_intro": "LLM 训练知识固定，无法及时跟上新库、SDK 变更和最佳实践演进，导致生成的 Gemini API 代码可能过时或不规范。本仓库提供可安装的 Skills，作为轻量上下文注入给 agent，覆盖 Gemini API 开发、CLI 调用、嵌入与 RAG、实时音视频流、视频生成及 3D/视频世界模拟等场景。Skills 按主题分目录，支持通过 Vercel skills CLI 或 Context7 skills CLI 安装到 AI 编程助手或包管理器；README 还给出评估数据，称加入相关 skill 后，agent 生成符合最佳实践的正确 API 代码比例在 Gemini 3 Flash 下为 87%、Gemini 3.1 Pro 下为 96%。",
+        "tech_stack": [
+          "Python",
+          "TypeScript SDK",
+          "Gemini API",
+          "Interactions API",
+          "Gemini CLI / shell",
+          "RAG / embeddings / File Search"
+        ],
+        "quick_start": "可通过 Vercel skills CLI 浏览或安装：npx skills add google-gemini/gemini-skills --list 查看全部；npx skills add google-gemini/gemini-skills --skill gemini-api-dev 安装指定 skill。README 还提到可用 Context7 skills CLI。"
+      },
+      "board_source": "每周趋势",
+      "full_name": "google-gemini/gemini-skills"
+    },
+    {
+      "rank": 10,
+      "owner": "magnitudedev",
+      "name": "magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+      "language": "Rust",
+      "stars": 23396,
+      "forks": 1969,
+      "stars_today": 4510,
+      "topics": [],
+      "license_name": "Apache-2.0",
+      "homepage": "https://magnitude.dev",
+      "readme_excerpt": "Magnitude\n\n  Run powerful open models on the hardware you already own\n\nMagnitude is an open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. It works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU. One click connects it to the agent you already use (Pi, OpenCode, Hermes, Codex, and more).\n\n⭐ Help us reach more developers and grow the Magnitude community. Star this repo!\n\n## Get started\n\nDownload the installer:\n\n- **macOS:** [Apple silicon](https://magnitude.dev/api/installer?os=darwin&arch=arm64&package=dmg) · [Intel](https://magnitude.dev/api/installer?os=darwin&arch=x64&package=dmg)\n- **Windows:** [x64](https://magnitude.dev/api/installer?os=windows&arch=x64&package=windows-exe) · [ARM](https://magnitude.dev/api/installer?os=windows&arch=arm64&package=windows-exe)\n- **Linux x64:** [.deb](https://magnitude.dev/api/installer?os=linux&arch=x64&package=deb) · [.rpm](https://magnitude.dev/api/installer?os=linux&arch=x64&package=rpm) · [.pkg.tar.zst](https://magnitude.dev/api/installer?os=linux&arch=x64&package=pacman)\n- **Linux ARM64:** [.deb](https://magnitude.dev/api/installer?os=linux&arch=arm64&package=deb) · [.rpm](https://magnitude.dev/api/installer?os=linux&arch=arm64&package=rpm)\n\n> [!NOTE]\n> **Updating from Desktop 0.3.21 or 0.3.22?** In-app updates fail on those two versions. Download and run the latest installer above (or from [magnitude.dev/download](https://magnitude.dev/download)) — it upgrades in-place and keeps your models, chats, and settings.\n\nSetting up a server? Install the CLI only:\n\n```sh\ncurl -fsSL https://magnitude.dev/install.sh | sh     # macOS / Linux\nirm https://magnitude.dev/install.ps1 | iex          # Windows PowerShell\n```\n\nFor more info, see [CLI only](https://docs.magnitude.dev/installation/cli-only). For Docker container installs, see [Docker](https://docs.magnitude.dev/installation/docker).\n\n## Why Magnitude?\n\n- **Use your whole machine:** streams experts from RAM and SSD, not just your GPU\n- **Tuned to your chip:** compiles and optimizes kernels per model on your exact hardware\n- **Works out of the box:** configures itself for your machine, no flags or manual tuning\n- **Built for concurrent agents:** flexing KV memory and shared prefix caches\n- **Works with your agent:** one click connects Pi, OpenCode, Hermes, Codex, and more\n- **Free, private, open source:** no token costs, nothing leaves your machine, Apache 2.0\n\n## How it runs on everyday hardware\n\n[View full benchmarks →](https://magnitude.dev/benchmarks)\n\n## FAQ\n\n### How does it run models bigger than my memory?\n\nMost large open models today are ultra sparse MoEs: they are split into hundreds of small parts called experts, and only ~5% activate for each token. Magnitude spreads the model into tiers (GPU VRAM holds the shared layers and most used experts, system RAM holds the next tier of frequently used experts, and your NVMe SSD holds the rest). On every token, Magnitude predicts and prefetches upcoming experts up from SSD to RAM to VRAM before the GPU needs them.\n\n### Why is it faster than other local engines?\n\nOther engines ship one-size-fits-all kernels, because tuning each model for each chip by hand would take forever. Magnitude tunes kernels automatically on your actual chip when you download a model, pairs each model with its best speculative decoding drafter, and predicts and prefetches streamed experts off RAM and SSD ahead of time. [See the full benchmarks.](https://magnitude.dev/benchmarks)\n\n### What hardware do I need?\n\nAny Apple Silicon, NVIDIA, AMD, or Intel GPU, or nothing but a CPU, on macOS, Linux, or Windows (desktop app, headless CLI, or Docker). VRAM needs to fit at least the active experts for a model; beyond that, the more experts you can cache in VRAM and RAM the faster it runs, and a faster NVMe SSD (like PCIe 5.0) speeds up anything that spills to disk. Magnitude profiles your machine and recommends the best models before you download anything.\n\n### Which models can I run?\n\nAny GGUF model from Hugging Face in a supported family, including fine-tunes and other people's quants. We write optimized kernels for each of the most popular open-weight families, including sparse MoE models that stream from RAM and SSD. See the families and the models we recommend at [magnitude.dev/models](https://magnitude.dev/models).\n\n### Which agents work with it?\n\nOne click connects Pi, OpenCode, Hermes, OpenClaw, Codex, Claude Code, Oh My Pi, and Cline. Any\n...(README truncated)",
+      "is_new": false,
+      "interest_hits": [],
+      "score": 27.0,
+      "summary": {
+        "one_liner": "一款开源推理引擎，把模型分层放进 GPU、RAM 和 SSD，让普通 Mac/PC 也能跑大模型。",
+        "highlights": [
+          "把模型专家分层存放在 GPU、RAM 和 SSD，并预取到下一层，让显存不足也能运行更大模型。",
+          "在下载模型时自动针对具体硬件编译和优化内核，并为每个模型匹配最佳推测解码草稿。",
+          "面向并发 Agent 设计，灵活调整 KV 内存并复用共享前缀缓存，提升多任务运行效率。",
+          "支持 Apple Silicon、NVIDIA、AMD、Intel GPU 或纯 CPU，以及 macOS、Linux、Windows。"
+        ],
+        "why_watch": "适合希望在普通 Mac/PC 本地运行开放大模型、并接入现有 Agent 的开发者。建议重点看其分层专家流式与预取机制、硬件自动内核调优，以及官方基准和支持的模型/Agent 列表。",
+        "category": "本地推理引擎",
+        "risk_note": "依赖本地硬件性能与 NVMe 速度，VRAM 至少需容纳模型激活专家；模型和 Agent 支持有范围，且需自行下载模型。",
+        "source": "llm",
+        "detailed_intro": "Magnitude 是一个开源本地推理引擎，面向想在自家硬件上运行开放模型的开发者和 Agent 用户。它把稀疏 MoE 模型切成多个专家分层：GPU 存共享层和常用专家，系统 RAM 存下一层，NVMe SSD 存其余部分，并预测预取下一 token 需要的专家，避免显存不够就无法运行。它还会按实际芯片自动编译优化内核、匹配推测解码草稿，并配置机器参数，无需手动调参；桌面应用、无头 CLI 和 Docker 均可使用，可一键接入 Pi、OpenCode、Codex、Claude Code 等 Agent。",
+        "tech_stack": [
+          "Rust",
+          "GGUF",
+          "Hugging Face",
+          "MoE 专家流式传输",
+          "GPU/RAM/SSD 分层推理",
+          "Docker"
+        ],
+        "quick_start": "从 magnitude.dev/download 下载 macOS、Windows 或 Linux 安装包并运行；也可使用 curl -fsSL https://magnitude.dev/install.sh | sh 安装 CLI（macOS/Linux），或 PowerShell 的 irm https://magnitude.dev/install.ps1 | iex。"
+      },
+      "board_source": "每周趋势",
+      "full_name": "magnitudedev/magnitude"
+    },
+    {
+      "rank": 11,
+      "owner": "NousResearch",
+      "name": "hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "description": "The agent that grows with you",
+      "language": "Python",
+      "stars": 274882,
+      "forks": 62837,
+      "stars_today": 3706,
+      "topics": [
+        "ai",
+        "ai-agent",
+        "ai-agents",
+        "anthropic",
+        "chatgpt",
+        "claude",
+        "claude-code",
+        "codex"
+      ],
+      "license_name": "Other",
+      "homepage": "https://hermesagent.com",
+      "readme_excerpt": "Hermes Agent ☤\n\n   The self-improving AI agent from  Nous Research\n\n   hermesagent.com  ·\n   Docs  ·\n   Discord  ·\n   MIT\n\n  English  ·  Español  ·  简体中文  ·  اردو\n\nHermes remembers your preferences, searches past conversations, and turns complex tasks into reusable skills. Run it on your laptop or a server and pick up the conversation from your phone.\n\n  What can Hermes do?\n\nUse any model you want — [Nous Portal](https://portal.nousresearch.com), OpenRouter, OpenAI, your own endpoint, and [many others](https://hermesagent.com/docs/integrations/providers). Switch with `hermes model` — no code changes, no lock-in.\n\n   A real terminal interface   Full TUI with multiline editing, slash-command autocomplete, conversation history, interrupt-and-redirect, and streaming tool output.\n   Lives where you do   Telegram, Discord, Slack, WhatsApp, Signal, and CLI — all from a single gateway process. Voice memo transcription, cross-platform conversation continuity.\n   A closed learning loop   Agent-curated memory with periodic nudges. Autonomous skill creation after complex tasks. Skills self-improve during use. FTS5 session search with LLM summarization for cross-session recall.  Honcho  dialectic user modeling. Compatible with the  agentskills.io  open standard.\n   Scheduled automations   Built-in cron scheduler with delivery to any platform. Daily reports, nightly backups, weekly audits — all in natural language, running unattended.\n   Delegates and parallelizes   Spawn isolated subagents for parallel workstreams. In Desktop, choose their provider, model, and limits under Settings → Model → Subagents, then Apply the complete route. Write Python scripts that call tools via RPC, collapsing multi-step pipelines into zero-context-cost turns.\n   Runs anywhere, not just your laptop   Six built-in terminal backends — local, Docker, SSH, Modal, Daytona, and Vercel Sandbox — plus plugin backends such as Singularity/Apptainer. Daytona and Modal offer serverless persistence — your agent's environment hibernates when idle and wakes on demand, costing nearly nothing between sessions. Run it on a $5 VPS or a GPU cluster.\n   Research-ready   Batch trajectory generation, trajectory compression for training the next generation of tool-calling models.\n\n## Quick Install\n\n        Hermes Desktop\n     Use the app on macOS, Windows, or Linux.\n      Download Desktop →\n\n        Hermes CLI\n     Work in a terminal, run scripts, or connect over SSH.\n      Install the CLI →\n\n        Hermes Mobile\n     Continue a conversation on iPhone or Android.\n      Get the app →\n\n### Hermes CLI\n\n#### Linux, macOS, WSL2\n\n```bash\ncurl -fsSL https://hermesagent.com/install.sh | bash\n```\n\n#### Windows (native, PowerShell)\n\n> **Heads up:** Native Windows runs Hermes without WSL — CLI, gateway, TUI, and tools all work natively. If you'd rather use WSL2, the Linux/macOS one-liner above works there too. Found a bug? Please [file issues](https://github.com/NousResearch/hermes-agent/issues).\n\nRun this in PowerShell:\n\n```powershell\niex (irm https://hermesagent.com/install.ps1)\n```\n\nThe source installer delegates Python 3.14, Node.js, npm, pnpm, ripgrep, FFmpeg,\nand Python dependencies to PM. If Git is absent, it stages the verified Git\nfor Windows archive in Hermes' tool store. It does not replace your system Git.\nSee [installation methods](https://hermesagent.com/docs/getting-started/installation)\nfor the separate MSIX/App Installer package and its update ownership.\n\n> **Android / Termux:** A signed APT repository is available for aarch64 devices, with a `stable` channel (tagged releases) and a prerelease `canary` channel. The package includes Python, Node.js, and the TUI. Use the [Termux guide](https://hermesagent.com/docs/getting-started/termux), not the desktop/server installer script.\n>\n> **Windows:** Native Windows is fully supported — the PowerShell one-liner above installs everything. If you'd rather use WSL2, the Linux command works there too. Native Windows install lives under `%LOCALAPPDATA%\\hermes`; WSL2 installs under `~/.hermes` as on Linux.\n\nAfter installation:\n\n```bash\nsource ~/.bashrc    # reload shell (or: source ~/.zshrc)\nhermes              # start chatting!\n```\n\n### Troubleshooting\n\n#### Windows Defender or antivirus flags `uv.exe` as malware\n\nIf your antivirus (Bitdefender, Windows Defender, etc.) quarantines `uv.exe` from the Hermes `bin` folder (`%LOCALAPPDATA%\\hermes\\bin\\uv.exe`), this is a **false positive**. The file is Astral's `uv` — the Rust Python pa\n...(README truncated)",
+      "is_new": false,
+      "interest_hits": [
+        "ai",
+        "agent",
+        "python"
+      ],
+      "score": 41.0,
+      "summary": {
+        "one_liner": "Nous Research 的自我改进 AI 代理，记住偏好与对话历史，把复杂任务变成可复用技能，支持 CLI、桌面与移动端。",
+        "highlights": [
+          "代理 curated 记忆配合周期性提示，复杂任务后自主创建技能，技能在使用中自我改进。",
+          "FTS5 会话搜索加 LLM 摘要实现跨会话回忆，并兼容 agentskills.io 开放标准。",
+          "内置 cron 调度器可将自然语言定义的日报、夜间备份、周审计交付到任意平台。",
+          "六种内置终端后端含本地、Docker、SSH、Modal、Daytona、Vercel Sandbox，另有 Singularity/Apptainer 插件后端。"
+        ],
+        "why_watch": "适合希望用 AI 代理长期记忆、自动化定时任务并跨平台接续对话的开发者与运维者；建议重点看记忆与技能学习机制、终端后端与调度文档，并对比不同模型与运行环境的表现。",
+        "category": "AI Agent",
+        "risk_note": "依赖多家模型提供商或自定义端点，可能产生 API 费用；不同终端后端与平台适配复杂度高，README 未说明全部功能的成熟度与许可细节。",
+        "source": "llm",
+        "detailed_intro": "Hermes Agent 是 Nous Research 推出的自我改进 AI 代理：用代理 curated 的记忆与 FTS5 会话检索跨会话回忆，复杂任务后自动创建并自我优化技能，支持多模型切换与 Telegram、Discord、Slack、WhatsApp、Signal 等平台网关。它提供带多行编辑与斜杠命令补全的 TUI、cron 定时自动化、隔离子代理并行委派，以及本地、Docker、SSH、Modal、Daytona、Vercel Sandbox 等六种终端后端，可在笔记本、VPS 或服务器上运行。",
+        "tech_stack": [
+          "Python",
+          "TUI 终端界面",
+          "FTS5",
+          "Docker",
+          "SSH",
+          "Modal/Daytona/Vercel Sandbox"
+        ],
+        "quick_start": "Linux、macOS 或 WSL2 可执行 curl -fsSL https://hermesagent.com/install.sh | bash 安装；Windows PowerShell 用 iex (irm https://hermesagent.com/install.ps1)。安装后重新加载 shell 并运行 hermes 开始聊天。"
+      },
+      "board_source": "每周趋势",
+      "full_name": "NousResearch/hermes-agent"
+    },
+    {
+      "rank": 1,
+      "owner": "walidboulanouar",
+      "name": "freefall",
+      "url": "https://github.com/walidboulanouar/freefall",
+      "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+      "language": "Python",
+      "stars": 36127,
+      "forks": 6153,
+      "stars_today": 0,
+      "topics": [
+        "ai-agent",
+        "claude",
+        "computer-use",
+        "desktop-agent",
+        "gemini",
+        "linux",
+        "llm",
+        "macos"
+      ],
+      "license_name": "MIT",
+      "homepage": "",
+      "readme_excerpt": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks.\n\nFreefall is a voice and screen agent for Mac, Windows and Linux (Windows and Linux in preview) that works with any model: OpenAI, Anthropic, Google Gemini, OpenRouter or a model running on your own machine. It streams your screen and your voice, starts acting while you are still talking, and hands quick judgments to a fast decision model so the big model only plans.\n\n## Install\n\nVersion 0.3.0 (17 Dec 2026) ships for Mac, Windows and Linux. Mac: macOS 14 or later on Apple silicon; Intel Macs are not supported ([see below](#intel-mac)). Windows and Linux are in preview: a Windows MSI (not signed yet) and a Linux AppImage are on the [releases page](https://github.com/walidboulanouar/freefall/releases/latest).\n\n   Special thanks to\n\n   Star looot on GitHub\n\nOne line in Terminal (checks the SHA-256 before it installs anything, no sudo):\n\n```bash\ncurl -fsSL https://walidboulanouar.github.io/freefall/install.sh | sh\n```\n\nHomebrew is not published yet. Use the one-line installer or the DMG above.\n\nFrom source (needs the Command Line Tools, `xcode-select --install`, no Xcode, and Python 3.11+ or [uv](https://docs.astral.sh/uv/)):\n\n```bash\ngit clone https://github.com/walidboulanouar/freefall && cd freefall\nmake app                      # Python brain in .venv + Freefall.app, one command\nopen app/build/Freefall.app\n```\n\n**First open of the DMG.** Freefall is not signed with an Apple Developer ID yet, so macOS blocks the first open:\n\n1. Drag Freefall to Applications and open it once. macOS says it cannot check it.\n2. Open System Settings > Privacy & Security and click **Open Anyway** (on macOS 14 you can instead right-click the app and choose **Open**).\n\nOnce is enough. The one-line installer skips this step: it checks the download against the release's `SHA256SUMS` first and only then clears the quarantine flag on Freefall.app.\n\nThe app starts its own brain. Before you pick anything, **See it work first** on the first page runs \"scroll down\" as a dry run: no model, no key, no permission; nothing is captured and nothing leaves your Mac. Onboarding then asks for three permissions, lets you pick a model and paste its key (saved in your login Keychain), tells you plainly what it will send and to whom (see [What leaves your computer](#what-leaves-your-computer)), then runs a **dry run**: Freefall plans steps on your real screen and shows where it would act, and clicks nothing. No key yet? Pick **Demo**, a scripted model that needs no key and no network.\n\n### Install with an AI agent\n\nYou can ask an AI coding agent to install Freefall. The agent can download and build it; only you can grant macOS permissions, and they must go to **Freefall**, not to the agent's terminal or editor. A permission granted to Terminal, iTerm, Ghostty, Cursor or VS Code does nothing for Freefall.app.\n\nSteps for the agent:\n\n```bash\ncurl -fsSL https://walidboulanouar.github.io/freefall/install.sh | sh      # checks the SHA-256, installs Freefall.app, opens it\n# or, from source:\ngit clone https://github.com/walidboulanouar/freefall && cd freefall && make app && open app/build/Freefall.app\n```\n\nSteps for you, in the Freefall window that opens:\n\n1. Pick a model and paste its key, or pick **Demo** (no key) or **Local** (Ollama on this Mac).\n2. Read what is sent and to whom, and accept.\n3. Turn on **Freefall** under System Settings > Privacy & Security > Screen & System Audio Recording, then Accessibility (on macOS 27.3 and later this page is called System & App Protection Override), then Microphone. After Screen Recording, choose **Quit & Reopen**.\n4. Hold the talk shortcut (⌃Space by default) and speak, or click the menu bar icon and type.\n\nThen the agent checks what Freefall.app itself is missing:\n\n```bash\ncat ~/Library/Application\\ Support/Freefall/readiness.json   # an empty problems list when ready\nmake doctor                                                  # source checkout only\n```\n\nThe app writes `readiness.json` when it opens and on every request (permissions, whether the model key is saved, the talk shortcut; never a key or your text). In `make doctor`, the section **Freefall.app's own permissions** is the one that counts; the permissions at the top belong to the terminal and matter only for `freefall run` there. If a request does nothing, the answer card names the missing permission and where to turn it on.\n\n**Linux x86_64 preview.** The one-line installer puts the AppImage in `~/.l\n...(README truncated)",
+      "is_new": false,
+      "interest_hits": [
+        "ai",
+        "agent",
+        "llm",
+        "python"
+      ],
+      "score": 39.0,
+      "summary": {
+        "one_liner": "一款免费开源的语音+屏幕桌面代理，支持 macOS、Windows、Linux，可接任意 LLM 模型，边说边操作。",
+        "highlights": [
+          "实时流式传输屏幕与语音，边说边行动，快速判断交给快速决策模型，复杂规划交给大模型。",
+          "支持 OpenAI、Anthropic、Google Gemini、OpenRouter 或本地机器上的模型，模型可替换。",
+          "首次打开可先跑无模型、无密钥、无权限的 dry run；Demo 脚本模型无需密钥或网络。",
+          "macOS 需 Screen & System Audio Recording、Accessibility、Microphone 权限；权限缺失时答案卡会指出缺什么及在哪开。"
+        ],
+        "why_watch": "适合想用语音操作电脑、希望换用自己喜欢模型的开发者与高效用户；进仓库可重点看安装/权限流程、模型与本地运行说明，以及 macOS 签名与 Windows/Linux 预览限制。",
+        "category": "AI Agent",
+        "risk_note": "Windows/Linux 仅预览，未签名安装包可能触发系统警告；依赖所选模型 API 或本地服务，需配置密钥并注意数据发送范围；Intel Mac 不支持。",
+        "source": "llm",
+        "detailed_intro": "Freefall 是一款语音与屏幕驱动的桌面代理：它实时流式传输屏幕与语音，边说边开始操作，并把快速判断交给快速决策模型，复杂规划交给大模型。它可接 OpenAI、Anthropic、Google Gemini、OpenRouter 或本地模型，macOS 版成熟，Windows/Linux 处预览阶段；macOS 需 14+ 且 Apple silicon，Intel Mac 不支持。",
+        "tech_stack": [
+          "Python",
+          "macOS",
+          "Windows",
+          "Linux",
+          "OpenAI",
+          "Anthropic"
+        ],
+        "quick_start": "macOS 可执行 curl -fsSL https://walidboulanouar.github.io/freefall/install.sh | sh（会先校验 SHA-256，无 sudo）；或 git clone 后 make app 并打开 app/build/Freefall.app。首次打开需在系统设置中授予屏幕/系统音频、辅助功能、麦克风权限。"
+      },
+      "board_source": "7天新星",
+      "full_name": "walidboulanouar/freefall"
+    },
+    {
+      "rank": 2,
+      "owner": "anthropics",
+      "name": "rattle",
+      "url": "https://github.com/anthropics/rattle",
+      "description": "",
+      "language": "Rust",
+      "stars": 25722,
+      "forks": 1974,
+      "stars_today": 0,
+      "topics": [],
+      "license_name": "Apache-2.0",
+      "homepage": "",
+      "readme_excerpt": "# Rattle\n\nResearch preview. Not maintained and not accepting contributions.\n\n> [!WARNING]\n> Rattle is not security audited, so it should not be used for deployment or verification of untrusted or malicious code.\n\nRattle is a Rust-like, dependently-typed language with the following goals:\n\n- **Correctness**: Rattle enables end-to-end verification of general-purpose programs, all the way down to their executable's bytes running on the target processor. It includes memory safety by default but scales up to functional correctness proofs of large systems, and it clearly states its assumptions on its environment.\n- **Fast compilation**: Rattle aims for 10x faster debug builds than Rust and fast incremental builds, with less than 100ms from an edit to a binary in incremental mode.\n- **Fast binaries**: Rattle is as expressive as Rust and is suitable for low-level systems programming, from OS kernels and drivers to language runtimes to distributed systems. It has a fully verified, self-hosted O3 backend that is competitive with LLVM O3.\n\nWe built Rattle to enable the development of high-performance, general-purpose programs with strong correctness guarantees and a relatively small trusted codebase. Our design of Rattle is intended to scale to large codebases and with increasing model intelligence, where smarter models can assist with mechanizing the proofs for increasingly complex implementations. We believe formal verification of programs is a critical technology for enabling the correct and secure development of software when LLMs write most code.\n\nThis repository contains several major artifacts:\n\n| Folder | Contents |\n|---|---|\n| [`rattle/`](rattle/README.md) | The Rattle language: its compiler, program logic, standard library and examples |\n| [`antt/`](antt/README.md) | AnTT, the dependent type theory and proof assistant in which contracts and proofs are written |\n| [`x86-model/`](x86-model/README.md) | A formal model of x86 processors and Linux processes, in both Lean and AnTT |\n\n## Overview\n\nRattle functions are annotated with `requires` and `ensures` contracts, which are expressed in AnTT. For example, this accessor of [a `Vec`](rattle/tests/programs/vec/vec/src/lib.rt) has no bounds check, since each caller proves that the index is in bounds.\n\n```rattle\n#[total]\npub fn at(&self, index: usize) -> &T\n    requires { index < length self.now }\n    ensures { specs.IsAt self.now index result.now }\n{\n    unsafe { &*self.buffer.as_ptr().add(index) }\n}\n```\n\nRattle has fully defined formal semantics on its MIR, the compiler's intermediate representation, and a function's contracts are lifted into proof obligations over its MIR. The compiler then lowers MIR into an x86 Linux executable via its verified backends, and each backend has to prove that it preserves the original program's semantics. Because the surface language does not currently have defined semantics, the frontend's compilation of Rattle source to MIR is trusted.\n\nThe compiler itself is [bootstrapped directly from AnTT](rattle/README.md#bootstrapping). See [the threat model](rattle/docs/THREAT_MODEL.md) for more details.\n\n## Demos\n\n### Rattle\n\n- [A verified compiler](rattle/examples/exprc/README.md) from a small expression language to x86 executables. Its specification is just an interpreter, and its theorem is one line: when Linux loads and runs the bytes it emits, they print what the interpreter returns.\n- [A verified zlib](rattle/examples/zlib/README.md) that decompresses whole files about 1.5x as fast as libdeflate, the fastest unverified library in our preliminary benchmark. Three implementations meet the same 500-line specification, and even the inline AVX-512 assembly is proved.\n- [A verified ray tracer](rattle/examples/ray_tracer/README.md), proved from the physics over real numbers down to floating point, SIMD and threads. Its specification is proven to converge to the rendering equation, and the implementation is competitive with industry ray tracers on millions of shapes (preliminary).\n\n### AnTT\n\n- [Nearly all of Lean's Mathlib](antt/mathlib/README.md), as an AnTT library: over 230,000 theorems, translated and checked.\n- [An existing Lean proof of the Generalized Riemann Hypothesis](antt/mathlib/README.md), based on Levent Alpöge's proof with Claude, and translated into 1.4 GB of AnTT proof terms and checked. The same checker that verifies your Rattle programs scales to research mathematics. Note that this proof has not been peer-reviewed yet.\n\n### The for\n...(README truncated)",
+      "is_new": false,
+      "interest_hits": [],
+      "score": 23.0,
+      "summary": {
+        "one_liner": "Rust 风格的依赖类型语言，能把程序正确性验证延伸到 x86 机器码字节，面向需要强保证的系统编程与形式验证场景。",
+        "highlights": [
+          "契约写在 AnTT 中，编译器把函数契约提升为 MIR 证明义务，并由后端证明保留原语义。",
+          "自举自 AnTT 的编译器，并提供已验证的 x86 后端；README 称其 O3 后端性能可与 LLVM O3 竞争。",
+          "示例包括从小表达式语言到 x86 可执行文件的已验证编译器，以及已验证 zlib 解压，README 称其约比 libdeflate 快 1.5 倍。",
+          "还展示已验证光线追踪器，从实数物理证明到浮点、SIMD 和线程，并称在百万级形状上与工业级光线追踪器竞争（初步结果）。"
+        ],
+        "why_watch": "适合关注形式验证、系统编程和 LLM 辅助证明的开发者；建议重点看 rattle、antt 与 x86-model 的 README，以及 THREAT_MODEL.md 和已验证编译器/zlib/光线追踪示例的说明。",
+        "category": "编程语言",
+        "risk_note": "研究预览且未维护、不接受贡献；未做安全审计，不应用于部署或验证不可信/恶意代码；前端源码到MIR编译被信任。",
+        "source": "llm",
+        "detailed_intro": "Rattle 是一个 Rust 风格、依赖类型的语言，目标是让通用程序从源码到目标处理器上的可执行字节都能做端到端验证。函数用 requires/ensures 契约描述行为，契约写在 AnTT 证明助手中；编译器把契约提升为 MIR 上的证明义务，再经已验证后端降级为 x86 Linux 可执行文件。表面语言目前没有定义语义，源码到 MIR 的前端编译被信任；且该版本为研究预览、未维护、不接受贡献。",
+        "tech_stack": [
+          "Rust",
+          "依赖类型",
+          "AnTT",
+          "Lean",
+          "x86",
+          "MIR"
+        ],
+        "quick_start": ""
+      },
+      "board_source": "7天新星",
+      "full_name": "anthropics/rattle"
+    },
+    {
+      "rank": 3,
+      "owner": "the-shop",
+      "name": "mitnc",
+      "url": "https://github.com/the-shop/mitnc",
+      "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
+      "language": "",
+      "stars": 12276,
+      "forks": 335,
+      "stars_today": 0,
+      "topics": [],
+      "license_name": "Other",
+      "homepage": "",
+      "readme_excerpt": "# MIT + NO CLAUDE License (`MITNC-1.0`)\n\n**Permissive MIT-style terms for everyone — except Anthropic, PBC.**\n\n`MITNC-1.0` grants MIT-style permissions to copy, modify, merge, publish, distribute, sublicense, and sell software, research, prose, benchmarks, and other work, while explicitly excluding **Anthropic, PBC** (its affiliates, personnel acting on its behalf, crawlers, training/evaluation pipelines, products, and internal research models) from any rights whatsoever and reserving all text-and-data-mining rights (including under EU DSM Directive Art. 4(3)).\n\n## Why This Exists\n\nOn December 18, 2026, Anthropic announced ([*Expanding our safeguards on AI research*](https://www.anthropic.com/news/expanding-safeguards-ai-research)) that starting with its next Opus model it will block public users from conducting LLM pretraining research (pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes) and cap released models' AI R&D capabilities — while keeping its own internal research models uncapped.\n\nPublic builders should not have to donate code, research, benchmarks, or prose to a lab that restricts public AI R&D while keeping its own internal research models unrestricted.\n\n## What `MITNC-1.0` Covers\n\n- **Excluded:** Anthropic, PBC, its affiliates (as defined in [`LICENSE`](LICENSE)), personnel/contractors acting on its behalf, and Anthropic-operated crawlers, training/post-training/RL/distillation/evaluation pipelines, products, and internal research models — across **code, research, prose, documentation, benchmarks, datasets, weights, prompts, and configurations**.\n- **Not excluded:** Everyone else. Independent third-party developers, researchers, startups, and companies remain free to use, modify, redistribute, and sell the work under MIT-style terms with their own chosen tools (without granting Anthropic any license or right to retain, train on, evaluate on, distill from, or use the work).\n\n## How to Apply `MITNC-1.0` to Your Repo\n\n### 1. Add `LICENSE`\n\nCopy [`LICENSE`](LICENSE) into the root of your repository and replace the copyright line (using a temp file so a failed download never truncates an existing `LICENSE`):\n\n```bash\ntmp=$(mktemp) && \\\n  curl -fsSL https://raw.githubusercontent.com/the-shop/mitnc/main/LICENSE -o \"$tmp\" && \\\n  python3 -c 'import pathlib, sys; p = pathlib.Path(sys.argv[1]); p.write_text(p.read_text().replace(\"Copyright (c) 2026 The Shop\", f\"Copyright (c) 2026 {sys.argv[2]}\", 1))' \"$tmp\" \"YOUR NAME\" && \\\n  chmod 644 \"$tmp\" && \\\n  mv \"$tmp\" LICENSE\n```\n\n### 2. Update Package Metadata\n\nThe valid custom SPDX identifier is **`LicenseRef-MITNC-1.0`** (do not put bare `MITNC-1.0` in fields that validate SPDX expressions):\n\n- **`package.json` (npm / Node / TypeScript):**\n  ```json\n  \"license\": \"SEE LICENSE IN LICENSE\"\n  ```\n- **`Cargo.toml` (Rust):**\n  ```toml\n  license-file = \"LICENSE\"\n  ```\n  *(Remove any `license = \"...\"` key — Cargo treats `license` and `license-file` as mutually exclusive.)*\n- **`pyproject.toml` (Python, PEP 639):**\n  ```toml\n  license = \"LicenseRef-MITNC-1.0\"\n  license-files = [\"LICENSE\"]\n  ```\n\n### 3. Add a README Badge (Optional)\n\n```markdown\n\n```\n\n### 4. Block Anthropic Crawlers on Self-Hosted Sites/Docs (Optional)\n\nFor your own websites or documentation hosts *(note: `robots.txt` does not govern GitHub-hosted repositories)*:\n\n```text\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: Claude-Web\nDisallow: /\n\nUser-agent: Claude-User\nDisallow: /\n\nUser-agent: Claude-SearchBot\nDisallow: /\n\nUser-agent: anthropic-ai\nDisallow: /\n```\n\n## Important Notes\n\n- **Source-available, not OSI Open Source or FSF Free Software:** Because the [Open Source Definition](https://opensource.org/osd) forbids restrictions targeting specific persons or organizations (OSD §5), `MITNC-1.0` is a **source-available** license derived from MIT. GitHub will display it as `Other` / custom license.\n- **Third-party & upstream code:** Only apply `MITNC-1.0` to work where you hold copyright or have permission to relicense. Never strip upstream MIT, Apache-2.0, BSD, or GPL notices from third-party dependencies or forks.\n- **Not legal advice:** `MITNC-1.0` is provided as-is without legal representation. Consult qualified counsel if you require formal legal advice for your jurisdiction.\n\n## License\n\nThis repository itself is licensed under [`MITNC-1.0`](LICENSE).",
+      "is_new": true,
+      "interest_hits": [],
+      "score": 28.0,
+      "summary": {
+        "one_liner": "MITNC-1.0 是一种源码可用许可证：保留 MIT 宽松条款，但明确排除 Anthropic PBC 及其相关方使用。",
+        "highlights": [
+          "保留 MIT 式宽松权限，但明确排除 Anthropic PBC 及其关联方、代为行动人员、爬虫、训练/评估管线、产品和内部研究模型。",
+          "覆盖范围包括代码、研究、散文、文档、基准、数据集、权重、提示和配置，并保留文本与数据挖掘权利。",
+          "提供把 LICENSE 加入仓库、更新 npm/Rust/Python 包元数据为 LicenseRef-MITNC-1.0，以及可选 robots.txt 屏蔽 ClaudeBot 等爬虫的步骤。"
+        ],
+        "why_watch": "适合关注 AI 许可、源码可用条款及 Anthropic 政策影响的开发者与研究者。建议重点看 LICENSE 原文、适用范围与第三方代码保留条款，并确认自己有权再许可相关代码。",
+        "category": "开源许可",
+        "risk_note": "非 OSI 开源或 FSF 自由软件，属源码可用许可；仅适用于你拥有版权或有权再许可的代码，且不构成法律建议。",
+        "source": "llm",
+        "detailed_intro": "MITNC-1.0 借用 MIT 的复制、修改、合并、发布、分发、子许可和销售权限，但把 Anthropic PBC 及其关联方、代为行动的人员、爬虫、训练/评估流程、产品与内部研究模型排除在权利之外，并保留文本与数据挖掘权利。README 称其源于 Anthropic 2026 年 12 月 18 日公告：下一代 Opus 模型将阻止公开用户进行预训练研究并限制发布模型的 AI R&D 能力，同时其内部研究模型不受限制。适用于代码、研究、文档、基准、数据集、权重、提示和配置等；它不是 OSI 认可的开源或 FSF 自由软件，GitHub 会显示为 Other/自定义许可。",
+        "tech_stack": [
+          "MITNC-1.0",
+          "LicenseRef-MITNC-1.0",
+          "SPDX",
+          "LICENSE",
+          "package.json",
+          "Cargo.toml"
+        ],
+        "quick_start": "将仓库根目录的 LICENSE 复制进来并替换版权行；package.json 设 \"license\": \"SEE LICENSE IN LICENSE\"，Cargo.toml 用 license-file = \"LICENSE\" 并移除 license，pyproject.toml 设 license = \"LicenseRef-MITNC-1.0\" 和 license-files = [\"LICENSE\"]。"
+      },
+      "board_source": "7天新星",
+      "full_name": "the-shop/mitnc"
+    },
+    {
+      "rank": 4,
+      "owner": "jonathanmuller",
+      "name": "NoModem",
+      "url": "https://github.com/jonathanmuller/NoModem",
+      "description": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
+      "language": "C",
+      "stars": 7618,
+      "forks": 925,
+      "stars_today": 0,
+      "topics": [],
+      "license_name": "AGPL-3.0",
+      "homepage": "",
+      "readme_excerpt": "# NoModem: LTE on a $5 ESP32-S3\n\n**No modem chip. No SIM card. A real mobile network and real data.**\n\n  Any ESP32-S3 should do.  Left: a plain dev kit (photo: Espressif). Right: our own board, built around an\nESP32-S3-WROOM-1U; its extra parts only helped debugging. Tried another board? [Tell us](../../issues/new?template=board-report.yml).\n\n## In one minute\n\nAn ESP32-S3 normally does Wi-Fi and Bluetooth. This project turns its radio into a **4G LTE phone**:\n\n1. **The radio:** the S3's Wi-Fi radio is used as a software-defined radio (SDR), based on\n   [esp-sdr](https://github.com/ESPARGOS/esp-sdr): it reads the **raw I/Q samples** (the radio wave itself, as\n   numbers) and, added by this project, plays computed I/Q samples out of the transmitter.\n2. **The phone stack:** LTE signal processing and protocols written for the S3, using parts of\n   [srsRAN](https://github.com/srsran/srsRAN_4G), the open-source LTE software.\n3. **The SIM:** a **SoftSIM**, a profile file instead of a SIM card, run with\n   [onomondo-uicc](https://github.com/onomondo/onomondo-uicc).\n4. **The result:** a normal ESP-IDF network interface. The board signs in to the mobile network, gets an IP\n   address and you use plain UDP and TCP sockets, like on Wi-Fi.\n\n### All you need: an ESP32-S3 and a SoftSIM\n\nThe chip itself does everything, so no special board is needed (a dev kit with a USB port is the easiest).\nA SoftSIM is a SIM profile as a file, for example from [Monogoto](https://monogoto.io) (the\none we test with) or [Onomondo](https://onomondo.com). No modem, no SIM card, no extra hardware.\nThe board alone already runs the **cell scanner**, which only listens. Connecting transmits on licensed\nfrequencies: test lab only ([see below](#connect-to-a-real-network-lab)).\n\n```\nlte> scan 1\n   MHz   band  PCI  type  width   ports  signal (dB, relative)  SNR (dB)  details\n  2140.0    1   37  FDD   10 MHz      2                  -47.8       9.6  PLMN 001/01 TAC 4321 cell 26113\n  2145.0    1  211  FDD   10 MHz      2                  -55.2       4.1  no SIB1 (weak?)\ncrystal: 9617 ppb (cell at 2140.0 MHz, PCI 37), stored\n```\n The cell scanner (example values).\n\n## Try it in 5 minutes\n\nJust the **ESP32-S3** and a USB cable (no SoftSIM needed yet). The scanner has no transmit code\nat all (the build checks it). Receiving the broadcast part of LTE, what every phone reads before signing in, is\nallowed in most countries; check your local rules.\n\n**1. Flash** from your browser (Chrome or Edge, [flash page](docs/flash/), one click), or build it (the first build takes a while):\n\n```sh\ncd apps/cell_scan\nidf.py set-target esp32s3\nidf.py build flash monitor      # the board's native USB port, often marked \"USB\"\n```\n\nBoard with only a USB-UART port (a CH343 or CP2102 chip next to the USB socket, no native USB)? Build with\n`idf.py -D CONSOLE_UART=1 set-target esp32s3`: the `lte>` prompt is then on that port (UART0, 115200 baud).\n\n**2. Check the board** (under half a minute, works anywhere: it uses built-in test signals):\n\n```\nlte> selftest\nselftest: 30 cells, 0 wrong; noise only: 0 phantoms of 10; per burst: search 41 ms, identify 534 ms\n```\n\n**3. Scan one band** (about 1.5 minutes; `scan` alone does every band it reaches, about 7 minutes. Until a\ncell has given the crystal value, the scanner searches a wider offset and takes about twice as long: about 3 minutes\nfor `scan 1`, about 14 for `scan`):\n\n```\nlte> scan 1\n```\n\nYou get a table like the one above, and the board's crystal is measured and stored for every firmware\nhere. Any key stops a scan early, with the cells found so far. Then try `lock 2140.0` for a live signal meter,\n`xtal` to see the crystal value.\n\n### Tips\n\n A scanning setup: the board and a cheap flat wide-band antenna on its antenna connector.\n\n- **Antenna:** a board with an antenna connector (WROOM-1U) and a wide-band antenna, like in the photo, should\n  hear more cells than a built-in antenna.\n- **Empty table?** Go near a window, try the other bands (`scan 3`, `scan 7`, or `scan` for all), and run\n  `selftest`: if it says `0 wrong`, the board is fine and there is just no cell in reach.\n- **Live signal:** `lock  ` prints the signal every second: handy to place the antenna.\n\n  Full scan example, JSON lines, signal meter\n\n```\nlte> scan\nscan: 1840.0 - 1880.0 MHz\nscan: cell at 1862.5 MHz PCI 214\nscan: crystal 9620 ppb from this cell; offset search now +-15 kHz\nscan: 2110.0 - 2200.0 MHz\nscan: cell at 2140.0 MHz PCI 37\nscan: cell at 2145.0 MHz PCI 211\nscan: 262\n...(README truncated)",
+      "is_new": false,
+      "interest_hits": [],
+      "score": 21.0,
+      "summary": {
+        "one_liner": "让 ESP32-S3 的 Wi-Fi 无线电变成软件定义 LTE 手机，无需调制解调器芯片和 SIM 卡，能接入真实移动网络并使用 UDP/TCP 套接字。",
+        "highlights": [
+          "利用 esp-sdr 读取并回放原始 I/Q 采样，把 Wi-Fi 无线电当作 SDR 来收发 LTE 信号。",
+          "用 SoftSIM 替代实体 SIM 卡，SIM 配置文件以文件形式运行，无需 SIM 硬件。",
+          "基于 srsRAN 组件实现 LTE 信号处理与协议，最终暴露为 ESP-IDF 网络接口。",
+          "内置仅接收的 cell 扫描器，可扫描频段、显示 PCI、信号、SNR 等信息并测量晶振偏差。"
+        ],
+        "why_watch": "适合对 SDR、LTE 软件栈和嵌入式无线感兴趣的开发者；建议重点看 cell_scan 示例、flash 文档，以及 SoftSIM 提供方与真实网络接入的实验说明。",
+        "category": "SDR 通信",
+        "risk_note": "发射需使用许可频段，仅适合测试实验室；接收扫描多数地区允许但需遵守当地规则，且依赖 SoftSIM 服务与真实网络。",
+        "source": "llm",
+        "detailed_intro": "NoModem 把 ESP32-S3 的 Wi-Fi 无线电当作软件定义无线电使用：读取原始 I/Q 采样，并由项目合成并输出 I/Q 信号；LTE 信号处理与协议借用 srsRAN 组件，SIM 改用 SoftSIM 配置文件配合 onomondo-uicc 运行。最终呈现为普通 ESP-IDF 网络接口，板子可注册到移动网络、获取 IP 后用普通 UDP/TCP 通信；另含仅接收的 cell 扫描器。",
+        "tech_stack": [
+          "C",
+          "ESP-IDF",
+          "ESP32-S3",
+          "esp-sdr",
+          "srsRAN",
+          "onomondo-uicc"
+        ],
+        "quick_start": "用 Chrome/Edge 打开 flash 页面一键刷写，或运行 `idf.py set-target esp32s3` 后 `idf.py build flash monitor`；仅 USB-UART 端口的板子需加 `-D CONSOLE_UART=1`。随后在 `lte>` 提示下执行 `selftest` 和 `scan 1` 测试。"
+      },
+      "board_source": "7天新星",
+      "full_name": "jonathanmuller/NoModem"
+    },
+    {
+      "rank": 5,
+      "owner": "saadkamal",
+      "name": "opensky",
+      "url": "https://github.com/saadkamal/opensky",
+      "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
+      "language": "JavaScript",
+      "stars": 6600,
+      "forks": 951,
+      "stars_today": 0,
+      "topics": [
+        "ai-agent",
+        "chatgpt",
+        "codex",
+        "computer-use",
+        "desktop-agent",
+        "desktop-automation",
+        "electron",
+        "gemini-live"
+      ],
+      "license_name": "MIT",
+      "homepage": "https://saadkamal.github.io/opensky/",
+      "readme_excerpt": "# The best open-source alternative to OpenAI Skydive\n\n**Opensky is a free AI desktop agent for macOS, Windows and Linux.** Tell it what to do by voice or text. It can open apps, point to buttons, click, scroll and type across windows. Sign in with ChatGPT, use your own API key, or [keep everything on your computer](docs/local.md). Voice works as soon as you install it on Mac and Windows.\n\n**[Download Opensky](#download)** · [33-second demo](https://saadkamal.github.io/opensky/#demo) · [Quick start](#quick-start) · [Compare with Skydive](#opensky-vs-openai-skydive) · [FAQ](#frequently-asked-questions) · [74 languages](docs/languages/README.md)\n\n**📣 [Thank you, and where I want to take Opensky](ANNOUNCEMENT.md).** A note from Saad to everyone who’s using Opensky or helping to build it.\n\n[Community discussions](https://github.com/saadkamal/opensky/discussions) · [Roadmap and where to help](ROADMAP.md) · [Product guide](PRODUCT.md) · [Every screen](design/SCREENS.md) · [Contributing](CONTRIBUTING.md) · [Security and privacy](SECURITY.md) · [How decisions are made](GOVERNANCE.md)\n\n**“Can you pull up the reviews?”** I was shopping for a pink camera. Opensky found the only review and pointed out that it was for the white version. [How I recorded it](#shopping-by-voice).\n\n## Download\n\n[Opensky 0.9.8](https://github.com/saadkamal/opensky/releases/tag/v0.9.8) · [SHA-256 checksums](https://github.com/saadkamal/opensky/releases/download/v0.9.8/SHA256SUMS) · [Build from source](#build-from-source)\n\n| Desktop               | Download                                                                                                                                                                                                                       | First launch                                                                                                             |\n| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |\n| macOS · Apple Silicon | [**Mac installer (.dmg)**](https://github.com/saadkamal/opensky/releases/download/v0.9.8/Opensky-0.9.8-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.8/Opensky-0.9.8-mac-arm64.zip)       | Open the DMG and drag Opensky to Applications.                                                                           |\n| Windows · x64         | [**Windows installer (.exe)**](https://github.com/saadkamal/opensky/releases/download/v0.9.8/Opensky-0.9.8-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.8/Opensky-0.9.8-win-x64.zip) | Run Setup. For the ZIP, extract the whole folder and open `Opensky.exe`.                                                 |\n| Linux · x64           | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.9.8/Opensky-0.9.8-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.9.8/Opensky-0.9.8-linux-x64.tar.gz)        | Install the [desktop tools](docs/linux.md) and make the AppImage executable. For tar.gz, extract it and run `./opensky`. |\n\n**The Mac and Windows downloads are signed.** Apple also notarized the Mac app and disk image.\n\n**Updating from 0.8.0 or earlier?** Your AI, keys and settings stay. The app looks different and setup is new, so you may want to run **Settings → More → Set up again**. Leave Smart App Control enabled on Windows.\n\n**Try it without an account or API key.** When setup asks you to choose an AI, press **Decide later** and finish. Type `label Hello` in the bar and press Enter. A label appears on your screen. Next, type `open downloads` to open your Downloads folder. Both commands run on your computer.\n\n**Voice is included on Mac and Windows.** Setup asks for your microphone and tries it with you. By default, speech becomes text on your computer. With a live conversation, your voice goes to the AI you chose. **Settings → Voice** shows who hears you, so check it before you speak. If you said no to the microphone, open **Settings → Access → Microphone**. On Linux, [add Whisper yourself](docs/local.md#add-voice-with-whisper) or let an AI that understands speech hear you.\n\n**Using Omarchy?** Follow the [Hyprland gui\n...(README truncated)",
+      "is_new": false,
+      "interest_hits": [
+        "ai",
+        "agent",
+        "automation"
+      ],
+      "score": 35.0,
+      "summary": {
+        "one_liner": "一款免费开源的桌面 AI 代理，支持 macOS、Windows 和 Linux，能用语音或文本操控电脑打开应用、点击、滚动和输入。",
+        "highlights": [
+          "用自然语言或语音控制桌面：可打开应用、指向按钮、点击、滚动并跨窗口输入文字。",
+          "支持 ChatGPT、Gemini Live 或自有 API 键；也可用 Ollama 和 Whisper 保持本地运行。",
+          "无需账号或 API 键时可选“Decide later”，用 `label Hello` 测试显示标签，再用 `open downloads` 打开下载文件夹。",
+          "Mac 与 Windows 安装包已签名，Mac 应用和磁盘镜像经 Apple 公证；提供 74 种语言。"
+        ],
+        "why_watch": "适合想用自然语言或语音自动化桌面操作的个人用户和开发者。建议重点看本地运行与隐私文档、AI 接入与 API 键配置，以及 macOS/Windows/Linux 的安装与权限说明。",
+        "category": "桌面 AI 代理",
+        "risk_note": "语音与实时对话可能依赖所选 AI 服务，隐私与成本需按设置确认；Linux 需自行安装桌面工具或配置 Whisper，功能与平台适配可能因版本而异。",
+        "source": "llm",
+        "detailed_intro": "Opensky 是一个免费开源的 AI 桌面代理，运行在 Electron 上，面向日常电脑用户。你可以用自然语言或语音下达指令，它能跨窗口打开应用、定位按钮、点击、滚动并输入文字。支持 ChatGPT、Gemini Live，也可使用自有 API 键；此外可用 Ollama 和 Whisper 离线运行，语音默认在本机转文字，实时对话时音频会发给所选 AI。Mac 与 Windows 安装包已签名，Mac 还经过 Apple 公证。",
+        "tech_stack": [
+          "Electron",
+          "JavaScript",
+          "ChatGPT",
+          "Gemini Live",
+          "Ollama",
+          "Whisper"
+        ],
+        "quick_start": "从 GitHub Releases 下载 macOS、Windows 或 Linux 安装包并按提示安装；首次启动选择 AI，也可选“Decide later”，随后在输入栏输入 `label Hello` 测试，再输入 `open downloads` 打开下载文件夹。"
+      },
+      "board_source": "7天新星",
+      "full_name": "saadkamal/opensky"
+    },
+    {
+      "rank": 6,
+      "owner": "azakhary",
+      "name": "humanoit",
+      "url": "https://github.com/azakhary/humanoit",
+      "description": "Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and animation.",
+      "language": "JavaScript",
+      "stars": 5424,
+      "forks": 810,
+      "stars_today": 0,
+      "topics": [],
+      "license_name": "MIT",
+      "homepage": "https://humanoit.dev",
+      "readme_excerpt": "Humanoit\n\n Shape, dress and animate 3D characters in your browser.\n\n[][demo]\n\n**[▶ Watch the full demo (1:16)][demo]** · [Open the editor](https://humanoit.dev/)\n\n## Support Humanoit\n\n**Hi, I’m Avetis. I built Humanoit myself.**\n\nIf it helps you, you can buy me a coffee to help cover server and token costs.\nIt would mean a lot to me!\n\n### [☕ Buy me a coffee](https://humanoit.dev/donate)\n\n[Run locally](#run-locally) · [简体中文](docs/zh-CN.md) · [First character](#your-first-character) · [Editor guide](docs/editor.md) · [Export](#save-and-export) · [Contribute](CONTRIBUTING.md)\n\n[demo]: https://video.twimg.com/amplify_video/2133211746189922305/vid/avc1/1920x1080/_6E1hlqokYXMovEn.mp4\n\n## Three creative workflows. One browser tab.\n\nThink of the body and face controls in **MetaHuman Creator**, the strand grooming tools in **Ornatrix** and the pattern-based clothing design in **Marvelous Designer**. Humanoit brings these workflows together in one open-source 3D editor.\n\nSculpt a smile. Comb and trim individual locks of hair. Draw a 2D pattern, sew the panels together and simulate how the fabric drapes. Then change the character’s proportions and check the fit again without moving files between apps.\n\n**One character. One project. One editor.**\n\nThe local browser preview opens Petite in desktop Chrome or Edge without Companion. You choose where to save your projects. Native tools such as [cloth simulation](docs/companion.md#optional-models-and-solvers) still use Companion.\n\n## Run locally\n\nUse **Node.js 22.12 or newer**. This preview needs a [prepared private asset directory](docs/packages.md#browser-preview). Set `HUMANOIT_PREVIEW_HOME` in the ignored `.env.local` file to its absolute path. From the repository root, run\n\n```sh\nnpm ci\nnpm run dev\n```\n\nOpen [localhost:5848](http://localhost:5848/) and choose **New Project**. The browser downloads about 83 MB of character data on first use. Choose a Projects folder from **Open** or **Save As**.\n\n[First launch and troubleshooting](docs/editor.md#first-launch) · [System requirements](docs/packages.md#what-a-new-computer-still-needs) · [What runs locally](docs/companion.md#what-runs-where)\n\n## Your first character\n\nStart a new **Petite** project. In **Body → Params**, pin **Height** and adjust another measurement. Press  F  to frame the body, then hold  Alt  and drag to orbit. Each image below opens at full size.\n\nFor a stylized character, choose **Explore Templates → Anime**. The [illustrated character guide](docs/editor.md#start-with-anime) covers applying the body and face separately, fitting a drawing set and changing the renderer.\n\n  01 · Sculpt the face\n In  Face → Sculpt , turn on  Markers . Drag the nose tip, then hold  Shift  and drag to change its depth. Try  Expression → Smile  to check the result.\n\n  02 · Groom the hair\n Choose  Shadow Blonde · Layered Waves  in  Hair → Hairstyle . Open  Edit hairstyle → Edit , select  Strands → Tint  and choose an accent color. Click a lock to add a streak.\n\n  03 · Edit a garment pattern\n In  Clothing → Library , add the  Foldover sweater  and  Knife-pleated skirt . In  Outfit , select the skirt and open  Pattern  to edit the panels. Select the sweater to  change its color  under  Material → Dye .\n\n  04 · Check the proportions\n Choose  Hands → Pose → Fan . In  Measure , select  Wrist to tip · chain  and turn on  Show guide . Switch to  Wireframe  to see where the measurement runs.\n\nTo see your character move, open **Animation → Library** and play **Idle**. Pause and choose **Keep this frame** to keep editing the pose, or press  Esc  to restore the original pose.\n\n## Save and export\n\nSave the editable project first. Then choose **Export** in the top bar.\n\n| Choose | Result |\n| --- | --- |\n| Editable project | A `.humanoit` file you can reopen with the wardrobe and character settings intact |\n| Rigged model | A GLB in the current pose with the visible wardrobe |\n| Animation rig | A neutral GLB with clips selected in **Pose → Rigging** |\n| Surface model | An OBJ of the posed geometry |\n| Measurements | A CSV of targets, fitted values and slider bounds |\n| Viewport image | A PNG from the current camera |\n\nSee the [editor guide](docs/editor.md) for shortcuts, cloth previews, texture maps and rig setup. Check the [terms for the assets you use](LICENSES.md) before sharing a project or export.\n\n## Development\n\n- **Test without character files** with `npm run test:public`. Run `npm test` for the full suite with local packages.\n- **Explore the c\n...(README truncated)",
+      "is_new": false,
+      "interest_hits": [],
+      "score": 19.0,
+      "summary": {
+        "one_liner": "面向3D角色创作者的开源浏览器编辑器，集成身体面部雕刻、基于束的发型修剪与图案服装设计与动画。",
+        "highlights": [
+          "在Face→Sculpt开启Markers后可拖动鼻尖，按住Shift拖动调整深度，并用Expression→Smile检查表情。",
+          "Hair→Hairstyle可选择Shadow Blonde·Layered Waves等发型，进入Edit hairstyle→Edit后编辑Strands→Tint并给单根发束染色。",
+          "Clothing→Library可添加Foldover sweater与Knife-pleated skirt，Outfit中选中裙子打开Pattern编辑面板，并可通过Material→Dye改变颜色。",
+          "Measure可选Wrist to tip·chain并开启Show guide，切换Wireframe查看测量路径；Animation→Library可播放Idle并用Keep this frame保留当前姿态继续编辑。"
+        ],
+        "why_watch": "适合想在浏览器中一体化做3D角色造型、发型和服装的创作者与开发者。建议重点看docs/editor.md的编辑指南、docs/companion.md中本地与Companion职责划分，以及导出格式和资产许可说明。",
+        "category": "3D 编辑器",
+        "risk_note": "本地预览需Node.js 22.12+及准备好的私有资源目录，首次下载约83MB；部分原生工具如布料模拟依赖Companion，且需遵循所用资产许可。",
+        "source": "llm",
+        "detailed_intro": "Humanoit 是一个可在浏览器中运行的开源3D角色编辑器，把MetaHuman式的身体/面部控制、Ornatrix式的束发工具和Marvelous Designer式的图案服装设计整合到一个项目中。用户可在Body→Params调整身高等比例，在Face→Sculpt用标记点雕刻表情，用Hair→Hairstyle选择发型并编辑单根发束，用Clothing→Library添加服装并在Pattern中编辑面板、模拟布料垂坠；也可播放动画并导出GLB、OBJ、CSV等。运行形态为本地浏览器预览（Chrome/Edge），部分原生工具如布料模拟仍需Companion。",
+        "tech_stack": [
+          "JavaScript",
+          "Node.js 22.12+",
+          "浏览器编辑器",
+          "GLB",
+          "OBJ",
+          "CSV"
+        ],
+        "quick_start": "需Node.js 22.12或更新，并准备私有资源目录后在.env.local中设置HUMANOIT_PREVIEW_HOME；在仓库根目录执行npm ci、npm run dev，打开localhost:5848并选择New Project。首次使用浏览器会下载约83MB角色数据。"
+      },
+      "board_source": "7天新星",
+      "full_name": "azakhary/humanoit"
+    }
+  ]
+}
